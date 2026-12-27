@@ -216,25 +216,10 @@ button{font:11px var(--mono);color:var(--text);background:none;border:1px solid 
 <section class="readme" id="bundleInfo" aria-label="About">
             <div class="readme-top"><a class="btn" href="./audit/read.html?file=README.md">README</a>
             </div>
-            <div class="license-box" id="licenseSummary"><span class="loading">Loading shared license notice…</span>
-            </div>
+            <div class="license-box"><a href="./audit/read.html?file=LICENSE">LICENSE</a></div>
         </section>
     </main>
     <footer class="footer shell"><span class="logo av" aria-hidden="true"></span><span>© 2026 Artifact Virtual (AV). All rights reserved.</span></footer>
-    <script>
-        (() => {
-            const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
-            fetch('./LICENSE').then((response) => {
-                if (!response.ok) throw new Error('LICENSE unavailable');
-                return response.text();
-            }).then((license) => {
-                const title = license.split(/\r?\n/).map((line) => line.trim()).find(Boolean)?.replace(/^#+\s*/, '') || 'Shared license notice';
-                document.getElementById('licenseSummary').innerHTML = `<strong>${escapeHtml(title)}</strong> · <a href="./audit/read.html?file=LICENSE">Read license</a>`;
-            }).catch(() => {
-                document.getElementById('licenseSummary').innerHTML = '<a href="./audit/read.html?file=LICENSE">License</a>';
-            });
-        })();
-    </script>
 <script>
 (()=>{const b=document.getElementById('theme'),r=document.documentElement,set=t=>{r.dataset.theme=t;b.setAttribute('aria-label',t==='light'?'Switch to dark mode':'Switch to light mode')};
 let t='dark';try{t=localStorage.getItem('theme')||t}catch{}set(t);
