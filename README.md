@@ -1,7 +1,7 @@
 # Security Audit Bundle
 ### Syndicate Autonomous Systems
 
-**Audit suite version:** `1.1.0` (see [VERSION](./VERSION))  
+**Audit suite version:** `1.1.0`
 **Audit date:** 2026-12-26  
 **Publisher:** Artifact Virtual (AV)
 
