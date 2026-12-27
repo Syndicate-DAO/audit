@@ -1,8 +1,0 @@
-ZeroDrop Marketplace — Security Audit Prompt Record (v1.1.0)
-Date: 2026-12-26
-Repository: artifact-opensource/ZeroDrop (main)
-Target Production Service: https://zerodrop.artifactvirtual.com (Cloud Run unified, project syndicate-b, asia-east1)
-Signed-by: models/gemini-4-neon
-
-Verbatim Request:
-"Create an audit in zerodrops docs dir similar to how we did for the other 2. Versioned. We can version all 3 consistently or zerodrop can have its own timeline. Your call. Im good with 1.1.0 or 1.0. This also needs the pdf on the html like syndrome. Commit and push all updates to zerodrop repo so we dont lose anything. I think a snapshot backup now including zerodrop should bring us to a very good state. By backup I mean not only codebase but the image of the latest best deployment. And we need to add regression management to each build. Now we are turning on payments means security needs another review. We need to investigate any cracks or loopholes and perform rigorous penetration testing (ai scaled exponentially). Documentation update end to end. Add the same repo and build and docs and version management workflows to zerodrop too."

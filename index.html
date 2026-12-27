@@ -1,0 +1,1494 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#09070f">
+    <meta name="description"
+        content="Artifact Virtual security assurance room: concise stakeholder overview of the SYNDICATE ecosystem audits.">
+    <title>Security Assurance — Artifact Virtual</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: #09070f;
+            --surface: #110d1b;
+            --surface-raised: #171122;
+            --line: #ffffff19;
+            --line-strong: #ffffff2c;
+            --text: #f5f0ff;
+            --muted: #aaa1ba;
+            --violet: #a855f7;
+            --violet-bright: #c084fc;
+            --syndicate: #a855f7;
+            --syndrome: #ff3158;
+            --zerodrop: #bdff36;
+            --max: 1220px;
+            font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 28px
+        }
+
+        body {
+            margin: 0;
+            color: var(--text);
+            background: radial-gradient(ellipse at 74% -18%, #57218a55 0, transparent 38%), radial-gradient(ellipse at 12% 42%, #32145325 0, transparent 32%), var(--bg);
+            line-height: 1.55
+        }
+
+        body:before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            opacity: .14;
+            background-image: linear-gradient(#ffffff08 1px, transparent 1px), linear-gradient(90deg, #ffffff08 1px, transparent 1px);
+            background-size: 64px 64px;
+            mask-image: linear-gradient(to bottom, black, transparent 78%)
+        }
+
+        a {
+            color: inherit
+        }
+
+        .shell {
+            max-width: var(--max);
+            width: calc(100% - 64px);
+            margin: auto
+        }
+
+        .top {
+            min-height: 82px;
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 760;
+            letter-spacing: .16em
+        }
+
+        .mark {
+            width: 35px;
+            height: 35px;
+            border: 1px solid #c084fc80;
+            border-radius: 11px;
+            display: grid;
+            place-items: center;
+            color: #ead4ff;
+            background: linear-gradient(145deg, #a855f740, #32135450);
+            font-size: 15px;
+            box-shadow: 0 0 28px #a855f724
+        }
+
+        .top-nav {
+            display: flex;
+            align-items: center;
+            gap: 27px;
+            margin-left: auto
+        }
+
+        .top-nav a {
+            color: #b6adc5;
+            text-decoration: none;
+            font-size: 12px;
+            transition: color .18s
+        }
+
+        .top-nav a:hover {
+            color: #fff
+        }
+
+        .top-right {
+            color: var(--muted);
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 10px;
+            letter-spacing: .1em;
+            text-transform: uppercase
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--violet-bright);
+            box-shadow: 0 0 14px #c084fc
+        }
+
+        .hero {
+            min-height: 465px;
+            padding: 92px 0 72px;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 240px;
+            align-items: center;
+            gap: 60px;
+            position: relative
+        }
+
+        .hero:after {
+            content: "";
+            position: absolute;
+            width: 310px;
+            height: 310px;
+            right: 0;
+            top: 76px;
+            z-index: -1;
+            border: 1px solid #c084fc22;
+            border-radius: 50%;
+            box-shadow: 0 0 0 34px #a855f70a, 0 0 0 70px #a855f708
+        }
+
+        .eyebrow,
+        .section-kicker {
+            color: var(--violet-bright);
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: .2em;
+            font-weight: 750
+        }
+
+        .hero h1 {
+            font-size: clamp(48px, 7.6vw, 92px);
+            letter-spacing: -.075em;
+            line-height: .96;
+            margin: 22px 0 24px;
+            font-weight: 590;
+            max-width: 860px
+        }
+
+        .hero h1 em {
+            color: var(--violet-bright);
+            font-style: normal
+        }
+
+        .hero p {
+            color: #bcb3ca;
+            font-size: 15px;
+            max-width: 620px;
+            margin: 0;
+            line-height: 1.8
+        }
+
+        .hero-stamp {
+            border-left: 1px solid #c084fc80;
+            padding: 8px 0 8px 22px;
+            position: relative
+        }
+
+        .stamp-label {
+            color: var(--muted);
+            font-size: 9px;
+            letter-spacing: .17em;
+            text-transform: uppercase
+        }
+
+        .stamp-value {
+            color: #f2e8ff;
+            font-size: 43px;
+            letter-spacing: -.07em;
+            margin: 5px 0 0
+        }
+
+        .stamp-foot {
+            color: #8e829f;
+            font-size: 11px
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+            margin: 0 0 96px
+        }
+
+        .metric {
+            min-height: 78px;
+            padding: 18px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px
+        }
+
+        .metric+.metric {
+            border-left: 1px solid var(--line)
+        }
+
+        .metric b {
+            font-size: 14px;
+            font-weight: 600
+        }
+
+        .metric span {
+            color: var(--muted);
+            font-size: 10px;
+            text-align: right;
+            text-transform: uppercase;
+            letter-spacing: .08em
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 20px;
+            margin: 0 0 26px
+        }
+
+        .section-head h2 {
+            font-size: 31px;
+            letter-spacing: -.05em;
+            margin: 7px 0 0;
+            font-weight: 570
+        }
+
+        .section-head p {
+            margin: 5px 0 0;
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px
+        }
+
+        .product {
+            --accent: var(--syndicate);
+            min-height: 330px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(145deg, #171222, #100d18 72%);
+            border: 1px solid var(--line);
+            border-radius: 4px;
+            transition: transform .22s ease, border-color .22s ease, background .22s ease
+        }
+
+        .product:before {
+            content: "";
+            position: absolute;
+            inset: 0 0 auto;
+            height: 2px;
+            background: var(--accent);
+            box-shadow: 0 0 30px var(--accent);
+            opacity: .9
+        }
+
+        .product:after {
+            content: "";
+            position: absolute;
+            right: -80px;
+            top: 24px;
+            width: 190px;
+            height: 190px;
+            border-radius: 50%;
+            background: var(--accent);
+            filter: blur(95px);
+            opacity: .12;
+            pointer-events: none
+        }
+
+        .product:hover {
+            transform: translateY(-4px);
+            border-color: color-mix(in srgb, var(--accent), transparent 40%);
+            background: linear-gradient(145deg, #1d172b, #100d18 72%)
+        }
+
+        .product-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            z-index: 1
+        }
+
+        .product-icon {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            border: 1px solid color-mix(in srgb, var(--accent), transparent 40%);
+            color: var(--accent);
+            background: color-mix(in srgb, var(--accent), transparent 91%);
+            font-size: 13px;
+            font-weight: 800
+        }
+
+        .pill {
+            font-size: 9px;
+            letter-spacing: .09em;
+            color: #b8aec6;
+            border: 1px solid var(--line);
+            padding: 6px 9px;
+            border-radius: 2px
+        }
+
+        .product h3 {
+            font-size: 24px;
+            letter-spacing: -.045em;
+            margin: 27px 0 2px;
+            position: relative;
+            z-index: 1
+        }
+
+        .kind {
+            color: var(--accent);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .08em;
+            text-transform: uppercase
+        }
+
+        .product p {
+            color: #aaa0b7;
+            font-size: 12px;
+            line-height: 1.75;
+            margin: 15px 0 25px;
+            position: relative;
+            z-index: 1
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin-top: auto;
+            position: relative;
+            z-index: 1
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 38px;
+            padding: 9px 13px;
+            border: 1px solid var(--line-strong);
+            border-radius: 2px;
+            background: #ffffff06;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 680;
+            transition: .18s
+        }
+
+        .btn:hover {
+            border-color: #c084fc;
+            background: #a855f71c
+        }
+
+        .product .btn.primary {
+            color: #fff;
+            background: color-mix(in srgb, var(--accent), #180f24 64%);
+            border-color: color-mix(in srgb, var(--accent), transparent 35%)
+        }
+
+        .product .btn.primary:hover {
+            background: color-mix(in srgb, var(--accent), #180f24 42%)
+        }
+
+        .btn.subtle {
+            border-color: transparent;
+            background: transparent;
+            color: #c8bed4
+        }
+
+        .proof {
+            margin: 86px 0 90px;
+            padding: 30px 0;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 24px;
+            align-items: center;
+            border-top: 1px solid #a855f766;
+            border-bottom: 1px solid #a855f766;
+            position: relative
+        }
+
+        .proof:before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: -1px;
+            bottom: -1px;
+            width: 3px;
+            background: var(--violet-bright);
+            box-shadow: 0 0 22px #a855f7
+        }
+
+        .proof>div {
+            padding-left: 22px
+        }
+
+        .proof h3 {
+            font-size: 25px;
+            letter-spacing: -.045em;
+            margin: 7px 0
+        }
+
+        .proof p {
+            color: #aaa0b7;
+            max-width: 700px;
+            margin: 0;
+            font-size: 12px;
+            line-height: 1.75
+        }
+
+        .proof .btn {
+            white-space: nowrap;
+            margin-right: 4px;
+            border-color: #a855f780;
+            color: #e6ccff
+        }
+
+        .columns {
+            display: grid;
+            grid-template-columns: 1.15fr .85fr;
+            gap: 40px;
+            margin-bottom: 88px
+        }
+
+        .info-card {
+            padding: 0 0 0 20px;
+            border-left: 1px solid var(--line-strong)
+        }
+
+        .info-card h2 {
+            font-size: 21px;
+            letter-spacing: -.04em;
+            margin: 9px 0 10px;
+            font-weight: 570
+        }
+
+        .info-card p {
+            color: #aaa0b7;
+            font-size: 12px;
+            line-height: 1.8;
+            margin: 0 0 12px
+        }
+
+        .flow {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex-wrap: wrap;
+            margin-top: 18px
+        }
+
+        .flow-node {
+            font-size: 9px;
+            letter-spacing: .02em;
+            border: 1px solid var(--line-strong);
+            padding: 7px 9px;
+            color: #d7cde2;
+            background: #ffffff04
+        }
+
+        .flow-arrow {
+            color: var(--violet-bright);
+            font-size: 13px
+        }
+
+        .note {
+            font-size: 10px !important;
+            color: #847991 !important
+        }
+
+        .readme {
+            border-top: 1px solid var(--line);
+            padding: 38px 0 55px
+        }
+
+        .readme-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 18px
+        }
+
+        .readme-top h2 {
+            margin: 6px 0 0;
+            font-size: 24px;
+            letter-spacing: -.04em;
+            font-weight: 570
+        }
+
+        .md {
+            max-width: 850px;
+            color: #bcb3ca;
+            font-size: 13px
+        }
+
+        .md h1,
+        .md h2,
+        .md h3 {
+            color: var(--text);
+            letter-spacing: -.03em;
+            margin-top: 1.6em
+        }
+
+        .md h1 {
+            font-size: 29px
+        }
+
+        .md h2 {
+            font-size: 22px
+        }
+
+        .md h3 {
+            font-size: 18px
+        }
+
+        .md p {
+            margin: .8em 0
+        }
+
+        .md a {
+            color: var(--violet-bright);
+            text-underline-offset: 3px
+        }
+
+        .md code {
+            background: #ffffff10;
+            padding: 2px 5px;
+            color: #ead8ff;
+            font-size: .92em
+        }
+
+        .md ul,
+        .md ol {
+            padding-left: 22px
+        }
+
+        .md li {
+            padding: 3px 0
+        }
+
+        .md blockquote {
+            margin: 14px 0;
+            padding: 10px 15px;
+            border-left: 2px solid var(--violet);
+            color: #bdb1cc;
+            background: #a855f70a
+        }
+
+        .md hr {
+            border: 0;
+            border-top: 1px solid var(--line);
+            margin: 22px 0
+        }
+
+        .license-box {
+            margin-top: 24px;
+            border: 1px solid var(--line);
+            background: #ffffff04;
+            padding: 14px 16px;
+            font-size: 11px;
+            color: #aaa0b7
+        }
+
+        .license-box strong {
+            color: #eee5f8
+        }
+
+        .footer {
+            border-top: 1px solid var(--line);
+            padding: 20px 0 30px;
+            color: #7e748b;
+            font-size: 10px;
+            display: flex;
+            justify-content: space-between;
+            gap: 16px
+        }
+
+        .footer a {
+            color: #b4a8c0;
+            text-decoration: none
+        }
+
+        .loading {
+            color: var(--muted);
+            font-size: 12px
+        }
+
+        .error {
+            color: #ff9cae
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0
+        }
+
+        @media(max-width:900px) {
+            .top-nav {
+                gap: 16px
+            }
+
+            .hero {
+                grid-template-columns: 1fr auto;
+                gap: 28px;
+                min-height: 400px
+            }
+
+            .hero:after {
+                width: 230px;
+                height: 230px;
+                right: 5px;
+                top: 94px
+            }
+
+            .products {
+                grid-template-columns: 1fr
+            }
+
+            .product {
+                min-height: 260px
+            }
+
+            .product p {
+                max-width: 570px
+            }
+        }
+
+        @media(max-width:650px) {
+            .shell {
+                width: calc(100% - 34px)
+            }
+
+            .top {
+                min-height: 70px;
+                flex-wrap: wrap;
+                padding: 13px 0
+            }
+
+            .top-nav {
+                order: 3;
+                width: 100%;
+                justify-content: space-between;
+                border-top: 1px solid var(--line);
+                padding-top: 10px
+            }
+
+            .top-right {
+                font-size: 8px
+            }
+
+            .hero {
+                min-height: 0;
+                padding: 68px 0 52px;
+                grid-template-columns: 1fr;
+                gap: 28px
+            }
+
+            .hero:after {
+                width: 170px;
+                height: 170px;
+                right: 0;
+                top: 56px
+            }
+
+            .hero h1 {
+                font-size: clamp(48px, 13vw, 70px)
+            }
+
+            .hero p {
+                font-size: 13px
+            }
+
+            .hero-stamp {
+                padding-left: 15px
+            }
+
+            .stamp-value {
+                font-size: 32px
+            }
+
+            .metrics {
+                grid-template-columns: 1fr;
+                margin-bottom: 68px
+            }
+
+            .metric {
+                min-height: 60px;
+                padding: 12px 4px
+            }
+
+            .metric+.metric {
+                border-left: 0;
+                border-top: 1px solid var(--line)
+            }
+
+            .section-head {
+                align-items: start;
+                flex-direction: column
+            }
+
+            .section-head h2 {
+                font-size: 27px
+            }
+
+            .proof {
+                grid-template-columns: 1fr;
+                margin: 62px 0 68px;
+                padding: 24px 0
+            }
+
+            .proof h3 {
+                font-size: 22px
+            }
+
+            .proof .btn {
+                width: max-content;
+                margin-left: 22px
+            }
+
+            .columns {
+                grid-template-columns: 1fr;
+                gap: 28px;
+                margin-bottom: 64px
+            }
+
+            .readme-top {
+                align-items: start;
+                flex-direction: column
+            }
+
+            .footer {
+                flex-direction: column
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition: none !important;
+                animation: none !important
+            }
+        }
+
+        /* Minimal brutalist finish */
+        body {
+            background: var(--bg);
+            line-height: 1.45
+        }
+
+        body:before,
+        .hero:after,
+        .product:after,
+        .product:before,
+        .status-dot {
+            display: none
+        }
+
+        .shell {
+            max-width: 1280px;
+            width: calc(100% - 48px)
+        }
+
+        .top {
+            min-height: 64px;
+            border-bottom: 2px solid var(--text)
+        }
+
+        .mark,
+        .product,
+        .product-icon,
+        .pill,
+        .btn,
+        .proof,
+        .flow-node,
+        .license-box {
+            border-radius: 0;
+            box-shadow: none
+        }
+
+        .mark {
+            border-color: var(--violet);
+            background: transparent
+        }
+
+        .hero {
+            min-height: 0;
+            padding: 66px 0 42px;
+            grid-template-columns: minmax(0, 1fr) 150px;
+            gap: 30px
+        }
+
+        .hero h1 {
+            font-size: clamp(46px, 8vw, 88px);
+            letter-spacing: -.075em;
+            margin: 14px 0;
+            line-height: .94
+        }
+
+        .hero p {
+            max-width: 590px;
+            font-size: 13px;
+            line-height: 1.6
+        }
+
+        .eyebrow,
+        .section-kicker {
+            font: 700 9px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace;
+            letter-spacing: .12em
+        }
+
+        .stamp-value {
+            font: 700 32px/1 ui-monospace, SFMono-Regular, Consolas, monospace
+        }
+
+        .metrics {
+            margin: 0 0 52px;
+            border-color: var(--line-strong)
+        }
+
+        .metric {
+            min-height: 58px;
+            padding: 12px 14px
+        }
+
+        .metric b {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: .03em
+        }
+
+        .metric span,
+        .top-nav a,
+        .top-right {
+            font-size: 9px
+        }
+
+        .section-head {
+            margin-bottom: 14px
+        }
+
+        .section-head h2 {
+            font-size: 25px;
+            margin-top: 5px
+        }
+
+        .section-head p {
+            font-size: 11px
+        }
+
+        .products {
+            gap: 0;
+            border-top: 1px solid var(--line-strong);
+            border-bottom: 1px solid var(--line-strong)
+        }
+
+        .product {
+            min-height: 0;
+            padding: 17px;
+            border: 0;
+            border-left: 1px solid var(--line-strong);
+            background: transparent;
+            transition: background .15s
+        }
+
+        .product:first-child {
+            border-left: 0
+        }
+
+        .product:hover {
+            transform: none;
+            background: #ffffff08;
+            border-color: var(--line-strong)
+        }
+
+        .product h3 {
+            font: 700 20px/1.1 ui-monospace, SFMono-Regular, Consolas, monospace;
+            margin: 17px 0 4px
+        }
+
+        .product p {
+            font-size: 11px;
+            line-height: 1.55;
+            margin: 10px 0 16px
+        }
+
+        .kind,
+        .pill {
+            font: 700 8px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace;
+            letter-spacing: .06em
+        }
+
+        .product-icon {
+            width: 30px;
+            height: 30px;
+            font-size: 10px
+        }
+
+        .btn {
+            min-height: 30px;
+            padding: 6px 9px;
+            font: 700 9px/1.2 ui-monospace, SFMono-Regular, Consolas, monospace;
+            text-transform: uppercase
+        }
+
+        .btn:hover {
+            border-color: var(--text);
+            background: #ffffff12
+        }
+
+        .product .btn.primary {
+            color: var(--text);
+            background: transparent;
+            border-color: var(--accent)
+        }
+
+        .product .btn.primary:hover {
+            color: #08060d;
+            background: var(--accent)
+        }
+
+        .verification {
+            margin: 30px 0 0;
+            border-top: 2px solid var(--text);
+            border-bottom: 1px solid var(--line-strong)
+        }
+
+        .verification-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 16px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--line-strong)
+        }
+
+        .verification-head h2 {
+            margin: 0;
+            font: 700 13px/1.3 ui-monospace, SFMono-Regular, Consolas, monospace;
+            text-transform: uppercase
+        }
+
+        .verification-head span {
+            color: var(--muted);
+            font: 9px ui-monospace, SFMono-Regular, Consolas, monospace
+        }
+
+        .verification-row {
+            display: grid;
+            grid-template-columns: 130px 1fr;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .verification-row:last-child {
+            border-bottom: 0
+        }
+
+        .verification-label {
+            color: var(--muted);
+            font: 700 9px/1.6 ui-monospace, SFMono-Regular, Consolas, monospace;
+            text-transform: uppercase
+        }
+
+        .verification-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px 13px;
+            font: 10px/1.6 ui-monospace, SFMono-Regular, Consolas, monospace
+        }
+
+        .verification-links a {
+            color: var(--text);
+            text-decoration-color: var(--accent);
+            text-underline-offset: 3px
+        }
+
+        .verification-links a:hover {
+            color: var(--accent);
+            text-decoration-thickness: 2px
+        }
+
+        .proof {
+            margin: 44px 0 46px;
+            padding: 16px 0;
+            grid-template-columns: 1fr auto;
+            border-color: var(--line-strong)
+        }
+
+        .proof:before {
+            display: none
+        }
+
+        .proof .btn.primary {
+            color: var(--text);
+            background: transparent;
+            border-color: var(--violet)
+        }
+
+        .proof .btn.primary:hover {
+            color: #08060d;
+            background: var(--violet-bright)
+        }
+
+        .proof>div {
+            padding-left: 0
+        }
+
+        .proof h3 {
+            font: 700 14px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace;
+            margin: 4px 0
+        }
+
+        .proof p,
+        .info-card p {
+            font-size: 10px;
+            line-height: 1.55
+        }
+
+        .columns {
+            gap: 20px;
+            margin-bottom: 42px
+        }
+
+        .info-card {
+            padding-left: 12px
+        }
+
+        .info-card h2 {
+            font-size: 15px;
+            margin: 5px 0 7px
+        }
+
+        .flow {
+            gap: 4px;
+            margin-top: 10px
+        }
+
+        .flow-node {
+            font: 9px ui-monospace, SFMono-Regular, Consolas, monospace;
+            padding: 5px 7px
+        }
+
+        .readme {
+            padding: 24px 0 30px
+        }
+
+        .readme-top h2 {
+            font-size: 17px
+        }
+
+        .md {
+            font-size: 11px
+        }
+
+        .license-box {
+            padding: 10px 0;
+            border-width: 1px 0 0;
+            background: transparent;
+            font-size: 10px
+        }
+
+        .footer {
+            border-top: 2px solid var(--text);
+            padding: 13px 0 20px
+        }
+
+        @media(max-width:750px) {
+            .shell {
+                width: calc(100% - 30px)
+            }
+
+            .top {
+                flex-wrap: wrap;
+                padding: 10px 0
+            }
+
+            .hero {
+                grid-template-columns: 1fr auto;
+                gap: 15px;
+                padding: 48px 0 32px
+            }
+
+            .metrics {
+                margin-bottom: 38px
+            }
+
+            .products {
+                grid-template-columns: 1fr
+            }
+
+            .product,
+            .product:first-child {
+                border-left: 0;
+                border-top: 1px solid var(--line-strong)
+            }
+
+            .product:first-child {
+                border-top: 0
+            }
+
+            .product {
+                padding: 14px 4px
+            }
+
+            .verification-row {
+                grid-template-columns: 1fr;
+                gap: 3px
+            }
+
+            .proof {
+                grid-template-columns: 1fr;
+                gap: 12px
+            }
+
+            .columns {
+                grid-template-columns: 1fr;
+                gap: 18px
+            }
+        }
+
+        @media(max-width:520px) {
+            .shell {
+                width: calc(100% - 24px)
+            }
+
+            .top-nav {
+                order: 3;
+                width: 100%;
+                justify-content: space-between;
+                padding-top: 7px;
+                border-top: 1px solid var(--line)
+            }
+
+            .top-right {
+                font-size: 7px
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                padding-top: 40px
+            }
+
+            .hero h1 {
+                font-size: clamp(45px, 14vw, 64px)
+            }
+
+            .hero-stamp {
+                padding: 2px 0 2px 10px
+            }
+
+            .stamp-value {
+                font-size: 24px
+            }
+
+            .metrics {
+                grid-template-columns: 1fr
+            }
+
+            .metric {
+                min-height: 43px;
+                padding: 8px 0
+            }
+
+            .metric+.metric {
+                border-left: 0;
+                border-top: 1px solid var(--line)
+            }
+
+            .metric span {
+                text-align: right
+            }
+
+            .section-head,
+            .readme-top {
+                align-items: start;
+                flex-direction: column
+            }
+
+            .proof .btn {
+                width: max-content;
+                margin-left: 0
+            }
+
+            .footer {
+                flex-direction: column
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="top shell">
+        <a class="brand" href="./index.html" aria-label="Syndicate Audit Portal"><span class="mark"
+                aria-hidden="true">A</span><span>ARTIFACT VIRTUAL</span></a>
+        <nav class="top-nav" aria-label="Main navigation"><a href="#portfolio">Portfolio</a><a
+                href="#settlement">Settlement</a><a href="#bundleInfo">About</a></nav>
+        <div class="top-right"><span class="status-dot" aria-hidden="true"></span><span>STAKEHOLDER
+                ASSURANCE</span><span aria-hidden="true">·</span><span id="topVersion">AUDIT SUITE</span></div>
+    </header>
+    <main class="shell">
+        <section class="hero" aria-labelledby="heroTitle">
+            <div>
+                <div class="eyebrow">Artifact Virtual / assurance bundle</div>
+                <h1 id="heroTitle">Three products.<br><em>One record.</em></h1>
+                <p>Published security reviews, live checks, and on-chain evidence. Snapshot: 26 Dec 2026.</p>
+            </div>
+            <div class="hero-stamp">
+                <div class="stamp-label">Audit bundle</div>
+                <div class="stamp-value" id="versionValue">—</div>
+                <div class="stamp-foot">Published series</div>
+            </div>
+        </section>
+        <section class="metrics" aria-label="Audit bundle facts">
+            <div class="metric"><b>03 products</b><span>one ecosystem</span></div>
+            <div class="metric"><b>03 audits</b><span>bundle v1.1.0</span></div>
+            <div class="metric"><b>26.12.2026</b><span>snapshot</span></div>
+        </section>
+        <section id="portfolio" aria-labelledby="productsHeading">
+            <div class="section-head">
+                <div>
+                    <div class="section-kicker">The portfolio</div>
+                    <h2 id="productsHeading">Audits by product</h2>
+                    <p>Three scopes. One published review series.</p>
+                </div><a class="btn subtle" href="./audit/read.html?file=README.md">Read bundle README <span
+                        aria-hidden="true">↗</span></a>
+            </div>
+            <div class="products">
+                <article class="product" style="--accent:#a855f7">
+                    <div class="product-head"><span class="product-icon" aria-hidden="true">SY</span><span
+                            class="pill">COMMUNITY PLATFORM</span></div>
+                    <h3>SYNDICATE</h3>
+                    <div class="kind">Main community platform</div>
+                    <p>Platform, APIs, edge, treasury, operations, dependencies.</p>
+                    <div class="card-actions"><a class="btn primary"
+                            href="./audit/read.html?file=audit/SYNDICATE_SECURITY_AUDIT_v1.1.0_v4.9.1_2026-12-26.md">Read
+                            audit <span aria-hidden="true">→</span></a></div>
+                </article>
+                <article class="product" style="--accent:#ff3158">
+                    <div class="product-head"><span class="product-icon" aria-hidden="true">S²</span><span
+                            class="pill">DEFI OS · DAPP</span></div>
+                    <h3>SYNDROME</h3>
+                    <div class="kind">Decentralized finance operating system</div>
+                    <p>dApp, wallet and MCP controls, custody, edge, IPFS.</p>
+                    <div class="card-actions"><a class="btn primary"
+                            href="./audit/read.html?file=syndrome/audit/SYNDROME_SECURITY_AUDIT_v1.1.0_v2.5.0_2026-12-26.md">Read
+                            audit <span aria-hidden="true">→</span></a><a class="btn"
+                            href="./syndrome/audit/SYNDROME_SECURITY_AUDIT_v1.1.0_v2.5.0_2026-12-26.pdf">PDF</a></div>
+                </article>
+                <article class="product" style="--accent:#bdff36">
+                    <div class="product-head"><span class="product-icon" aria-hidden="true">ZD</span><span
+                            class="pill">ON-CHAIN MARKETPLACE</span></div>
+                    <h3>ZeroDrop</h3>
+                    <div class="kind">Commerce · settlement · fulfillment</div>
+                    <p>Marketplace, payment verification, replay safety, delivery, CI.</p>
+                    <div class="card-actions"><a class="btn primary"
+                            href="./audit/read.html?file=zerodrop/audit/ZERODROP_SECURITY_AUDIT_v1.1.0_2026-12-26.md">Read
+                            audit <span aria-hidden="true">→</span></a><a class="btn"
+                            href="./zerodrop/audit/ZERODROP_SECURITY_AUDIT_v1.1.0_2026-12-26.pdf">PDF</a></div>
+                </article>
+            </div>
+        </section>
+        <section class="verification" aria-labelledby="verificationTitle">
+            <div class="verification-head">
+                <h2 id="verificationTitle">Verification index</h2><span>External evidence · opens in new tab</span>
+            </div>
+            <div class="verification-row" style="--accent:var(--syndicate)">
+                <div class="verification-label">SYNDICATE · live</div>
+                <div class="verification-links">
+                    <a href="https://syndicate.artifactvirtual.com/" target="_blank" rel="noopener noreferrer">site
+                        ↗</a>
+                    <a href="https://syndicate.artifactvirtual.com/_edge/health" target="_blank"
+                        rel="noopener noreferrer">edge health ↗</a>
+                    <a href="https://syndicate.artifactvirtual.com/api/health" target="_blank"
+                        rel="noopener noreferrer">API health ↗</a>
+                    <a href="https://syndicate.artifactvirtual.com/api/mcp" target="_blank"
+                        rel="noopener noreferrer">MCP gate ↗</a>
+                    <a href="https://syndicate.artifactvirtual.com/api/stakeholders/treasury" target="_blank"
+                        rel="noopener noreferrer">treasury gate ↗</a>
+                    <a href="https://syndicate.artifactvirtual.com/address.book" target="_blank"
+                        rel="noopener noreferrer">address book ↗</a>
+                </div>
+            </div>
+            <div class="verification-row" style="--accent:var(--syndrome)">
+                <div class="verification-label">SYNDROME · live</div>
+                <div class="verification-links">
+                    <a href="https://syndrome.artifactvirtual.com/" target="_blank" rel="noopener noreferrer">site ↗</a>
+                    <a href="https://syndrome.artifactvirtual.com/api/radicals/v1/overview" target="_blank"
+                        rel="noopener noreferrer">radicals overview ↗</a>
+                    <a href="https://syndrome.artifactvirtual.com/api/mcp" target="_blank" rel="noopener noreferrer">MCP
+                        gate ↗</a>
+                    <a href="https://syndrome-ipfs.artifactvirtual.com/" target="_blank" rel="noopener noreferrer">IPFS
+                        site ↗</a>
+                    <a href="https://syndrome-ipfs.artifactvirtual.com/api/health" target="_blank"
+                        rel="noopener noreferrer">IPFS API health ↗</a>
+                    <a href="https://syndrome-ipfs.artifactvirtual.com/.env" target="_blank"
+                        rel="noopener noreferrer">blocked dotfile probe ↗</a>
+                    <a href="https://dns.google/resolve?name=_dnslink.syndrome.artifactvirtual.com&amp;type=TXT"
+                        target="_blank" rel="noopener noreferrer">DNSLink TXT ↗</a>
+                </div>
+            </div>
+            <div class="verification-row" style="--accent:var(--zerodrop)">
+                <div class="verification-label">ZeroDrop · live</div>
+                <div class="verification-links">
+                    <a href="https://zerodrop.artifactvirtual.com/" target="_blank" rel="noopener noreferrer">store
+                        ↗</a>
+                    <a href="https://zerodrop.artifactvirtual.com/api/health" target="_blank"
+                        rel="noopener noreferrer">API health ↗</a>
+                    <a href="https://zerodrop.artifactvirtual.com/api/payments/wc-pay" target="_blank"
+                        rel="noopener noreferrer">WalletConnect Pay ↗</a>
+                    <a href="https://zerodrop.artifactvirtual.com/api/admin/overview" target="_blank"
+                        rel="noopener noreferrer">admin auth gate ↗</a>
+                    <a href="https://zerodrop.artifactvirtual.com/api/cron/agent" target="_blank"
+                        rel="noopener noreferrer">cron auth gate ↗</a>
+                    <a href="https://zerodrop.artifactvirtual.com/api/admin/keys" target="_blank"
+                        rel="noopener noreferrer">keys method gate ↗</a>
+                    <a href="https://zerodrop.artifactvirtual.com/api/mcp" target="_blank" rel="noopener noreferrer">MCP
+                        gate ↗</a>
+                    <a href="https://public-api.foxreload.com/api/access/me" target="_blank"
+                        rel="noopener noreferrer">FoxReload access ↗</a>
+                    <a href="https://zerodrop.artifactvirtual.com/audit/ZERODROP_SECURITY_AUDIT_v1.1.0_2026-12-26.pdf"
+                        target="_blank" rel="noopener noreferrer">live audit PDF ↗</a>
+                    <a href="https://zerodrop.artifactvirtual.com/audit/" target="_blank" rel="noopener noreferrer">live
+                        audit portal ↗</a>
+                </div>
+            </div>
+            <div class="verification-row" style="--accent:var(--violet-bright)">
+                <div class="verification-label">CI · releases</div>
+                <div class="verification-links">
+                    <a href="https://github.com/amuzetnom03/s/actions/runs/51988994726" target="_blank"
+                        rel="noopener noreferrer">main CI ↗</a>
+                    <a href="https://github.com/amuzetnom03/s/actions/runs/51988995076" target="_blank"
+                        rel="noopener noreferrer">IPFS release ↗</a>
+                    <a href="https://github.com/amuzetnom03/s/actions/runs/51988994719" target="_blank"
+                        rel="noopener noreferrer">version update ↗</a>
+                </div>
+            </div>
+            <div class="verification-row" style="--accent:var(--violet-bright)">
+                <div class="verification-label">Base · contracts</div>
+                <div class="verification-links">
+                    <a href="https://basescan.org/address/0x1082C9467488F869Aa64fcb0Dc78CD9BC6319F9e" target="_blank"
+                        rel="noopener noreferrer">treasury Safe ↗</a>
+                    <a href="https://basescan.org/address/0x7De8fcaD0D4eA81df0D66E38830314B0B6aC0143" target="_blank"
+                        rel="noopener noreferrer">SpendModule ↗</a>
+                    <a href="https://basescan.org/address/0x88dB13685836D44964Ce0595E75cA045CF931312" target="_blank"
+                        rel="noopener noreferrer">test signer ↗</a>
+                    <a href="https://basescan.org/address/0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913" target="_blank"
+                        rel="noopener noreferrer">Base USDC ↗</a>
+                    <a href="https://basescan.org/address/0x2626664c2603336E57B271c5C0b26F421741e481" target="_blank"
+                        rel="noopener noreferrer">SwapRouter02 ↗</a>
+                    <a href="https://basescan.org/address/0x7a51603577b69b088407D136F1201FD196B96f32" target="_blank"
+                        rel="noopener noreferrer">receipt contract ↗</a>
+                    <a href="https://basescan.org/token/0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913?a=0x1082C9467488F869Aa64fcb0Dc78CD9BC6319F9e"
+                        target="_blank" rel="noopener noreferrer">Safe USDC balance ↗</a>
+                </div>
+            </div>
+            <div class="verification-row" style="--accent:var(--violet-bright)">
+                <div class="verification-label">Base · transactions</div>
+                <div class="verification-links">
+                    <a href="https://basescan.org/tx/0x7a90b5611ed3975e509ab2550fef6d5f20808aab9ff9fb6b6a3fd42181f6c8d7"
+                        target="_blank" rel="noopener noreferrer">swap 01 ↗</a>
+                    <a href="https://basescan.org/tx/0xf69545a8c7fccfee3c90a5a74c7277c192ee0bb04ec68b75ae485b6c9cfd6a27"
+                        target="_blank" rel="noopener noreferrer">swap 02 ↗</a>
+                    <a href="https://basescan.org/tx/0x8788516b4f9b64927abda29a2ed0b7e3aacd2904504b4b5a06dfe12bbda2555d"
+                        target="_blank" rel="noopener noreferrer">settlement ↗</a>
+                    <a href="https://basescan.org/tx/0x7008dbb18e571a8d49d9bb0b8edc32ae1bdfae41e4326c2f45ca9e9822dddfd2"
+                        target="_blank" rel="noopener noreferrer">receipt deployment ↗</a>
+                    <a href="https://basescan.org/tx/0xf04656d5f3bf15115bbc73095738f88d3c068cf5a98706f61b4397a3ffcd60dc"
+                        target="_blank" rel="noopener noreferrer">receipt mint ↗</a>
+                </div>
+            </div>
+            <div class="verification-row" style="--accent:var(--violet-bright)">
+                <div class="verification-label">Base · API evidence</div>
+                <div class="verification-links">
+                    <a href="https://api.etherscan.io/v2/api?chainid=8453&amp;module=proxy&amp;action=eth_getTransactionReceipt&amp;txhash=0x8788516b4f9b64927abda29a2ed0b7e3aacd2904504b4b5a06dfe12bbda2555d"
+                        target="_blank" rel="noopener noreferrer">settlement receipt JSON ↗</a>
+                    <a href="https://api.etherscan.io/v2/api?chainid=8453&amp;module=account&amp;action=tokenbalance&amp;contractaddress=0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913&amp;address=0x1082C9467488F869Aa64fcb0Dc78CD9BC6319F9e&amp;tag=latest"
+                        target="_blank" rel="noopener noreferrer">Safe balance JSON ↗</a>
+                    <a href="https://api.etherscan.io/v2/api?chainid=8453&amp;module=account&amp;action=tokentx&amp;contractaddress=0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913&amp;address=0x1082C9467488F869Aa64fcb0Dc78CD9BC6319F9e&amp;sort=desc"
+                        target="_blank" rel="noopener noreferrer">USDC transfers JSON ↗</a>
+                    <a href="https://api.etherscan.io/v2/api?chainid=8453&amp;module=contract&amp;action=getabi&amp;address=0x7a51603577b69b088407D136F1201FD196B96f32"
+                        target="_blank" rel="noopener noreferrer">receipt ABI JSON ↗</a>
+                </div>
+            </div>
+        </section>
+        <section class="proof" id="settlement" aria-labelledby="proofTitle">
+            <div>
+                <div class="eyebrow">Cross-ecosystem evidence</div>
+                <h3 id="proofTitle">Settlement proof</h3>
+                <p>ZeroDrop checkout → payment verification → fulfillment → shared Base treasury. Dated evidence; not a
+                    current attestation.</p>
+            </div><a class="btn primary"
+                href="./audit/read.html?file=audit/ECOSYSTEM_LIVE_SETTLEMENT_PROOF_v1.1.0_2026-12-26.md">Explore
+                settlement
+                proof <span aria-hidden="true">→</span></a>
+        </section>
+        <section class="readme" id="bundleInfo" aria-labelledby="bundleHeading">
+            <div class="readme-top">
+                <div>
+                    <div class="section-kicker">Publication</div>
+                    <h2 id="bundleHeading">Read-only · dated snapshot · not a live attestation</h2>
+                </div><a class="btn" href="./audit/read.html?file=README.md">Open README reader <span
+                        aria-hidden="true">↗</span></a>
+            </div>
+            <div class="license-box" id="licenseSummary"><span class="loading">Loading shared license notice…</span>
+            </div>
+        </section>
+    </main>
+    <footer class="footer shell"><span>© 2026 Artifact Virtual (AV). All rights reserved.</span><span><a
+                href="./LICENSE">License notice</a> · Audit suite <span id="footerVersion">1.1.0</span> · Snapshot
+            2026-12-26</span></footer>
+    <script>
+        (() => {
+            const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+            Promise.all(['./VERSION', './LICENSE'].map((url) => fetch(url).then((response) => {
+                if (!response.ok) throw new Error(`${url} unavailable`);
+                return response.text();
+            }))).then(([version, license]) => {
+                const currentVersion = version.trim();
+                document.getElementById('versionValue').textContent = currentVersion;
+                document.getElementById('topVersion').textContent = `AUDIT SUITE · ${currentVersion}`;
+                document.getElementById('footerVersion').textContent = currentVersion;
+                const title = license.split(/\r?\n/).map((line) => line.trim()).find(Boolean) || 'Shared license notice';
+                document.getElementById('licenseSummary').innerHTML = `<strong>${escapeHtml(title)}</strong> · <a href="./audit/read.html?file=LICENSE">Read license</a>`;
+            }).catch(() => {
+                document.getElementById('licenseSummary').innerHTML = 'Metadata loads when served over HTTP. <a href="./audit/read.html?file=LICENSE">License</a>';
+            });
+        })();
+    </script>
+</body>
+
+</html>

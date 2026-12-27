@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#09070f">
+    <title>Audit Reader — Artifact Virtual</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: #09070f;
+            --surface: #110d1b;
+            --surface-raised: #171222;
+            --line: #ffffff19;
+            --text: #f5f0ff;
+            --muted: #aaa1ba;
+            --accent: #a855f7;
+            --accent-soft: #c084fc;
+            font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif
+        }
+
+        body[data-product="syndrome"] {
+            --accent: #ff3158;
+            --accent-soft: #ff7189
+        }
+
+        body[data-product="zerodrop"] {
+            --accent: #bdff36;
+            --accent-soft: #d3ff7e
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            color: var(--text);
+            background: radial-gradient(ellipse at 75% -18%, color-mix(in srgb, var(--accent), transparent 82%) 0, transparent 40%), var(--bg);
+            line-height: 1.65
+        }
+
+        a {
+            color: inherit
+        }
+
+        .shell {
+            max-width: 1080px;
+            width: calc(100% - 56px);
+            margin: auto
+        }
+
+        .top {
+            min-height: 76px;
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            text-decoration: none;
+            color: var(--text);
+            font-size: 11px;
+            font-weight: 760;
+            letter-spacing: .15em
+        }
+
+        .mark {
+            width: 33px;
+            height: 33px;
+            display: grid;
+            place-items: center;
+            border: 1px solid color-mix(in srgb, var(--accent), transparent 35%);
+            color: var(--accent-soft);
+            background: color-mix(in srgb, var(--accent), transparent 92%);
+            font-size: 14px
+        }
+
+        .back {
+            color: #b7adbf;
+            text-decoration: none;
+            font-size: 11px;
+            transition: color .18s
+        }
+
+        .back:hover,
+        .footer a:hover {
+            color: var(--accent-soft)
+        }
+
+        main {
+            padding: 48px 0 76px
+        }
+
+        .crumb {
+            color: var(--accent-soft);
+            font-size: 9px;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            font-weight: 740
+        }
+
+        .heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 20px;
+            margin: 13px 0 30px
+        }
+
+        .heading h1 {
+            font-size: clamp(32px, 5vw, 58px);
+            letter-spacing: -.065em;
+            line-height: 1;
+            margin: 0;
+            font-weight: 570
+        }
+
+        .heading p {
+            color: var(--muted);
+            font-size: 12px;
+            margin: 12px 0 0
+        }
+
+        .tools {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 14px;
+            border: 1px solid var(--line);
+            background: #100d18e8;
+            position: sticky;
+            top: 10px;
+            z-index: 5;
+            backdrop-filter: blur(16px)
+        }
+
+        .file {
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            color: #b8afc3;
+            font: 10px ui-monospace, SFMono-Regular, Consolas, monospace
+        }
+
+        .actions {
+            display: flex;
+            gap: 6px;
+            flex-shrink: 0
+        }
+
+        .tab,
+        .download {
+            font: 600 10px Inter, "Segoe UI", system-ui, sans-serif;
+            color: #c5bdce;
+            text-decoration: none;
+            background: #ffffff05;
+            border: 1px solid var(--line);
+            padding: 8px 11px;
+            cursor: pointer;
+            transition: .18s
+        }
+
+        .tab:hover,
+        .download:hover {
+            border-color: color-mix(in srgb, var(--accent), transparent 30%);
+            color: #fff
+        }
+
+        .tab[aria-pressed=true] {
+            color: #100c16;
+            background: var(--accent-soft);
+            border-color: var(--accent-soft)
+        }
+
+        .content {
+            margin-top: 16px;
+            border: 1px solid var(--line);
+            border-top: 2px solid color-mix(in srgb, var(--accent), transparent 15%);
+            background: linear-gradient(145deg, #151020, #0e0b15 70%);
+            padding: clamp(22px, 5.5vw, 64px);
+            min-height: 380px
+        }
+
+        .markdown {
+            max-width: 780px;
+            margin: auto;
+            color: #c2bacb;
+            font-size: 13px;
+            line-height: 1.85
+        }
+
+        .markdown h1,
+        .markdown h2,
+        .markdown h3,
+        .markdown h4 {
+            color: var(--text);
+            letter-spacing: -.04em;
+            line-height: 1.2
+        }
+
+        .markdown h1 {
+            font-size: 36px
+        }
+
+        .markdown h2 {
+            font-size: 25px;
+            margin-top: 1.8em;
+            padding-top: .55em;
+            border-top: 1px solid var(--line)
+        }
+
+        .markdown h3 {
+            font-size: 19px;
+            margin-top: 1.5em
+        }
+
+        .markdown h4 {
+            font-size: 15px
+        }
+
+        .markdown p {
+            margin: 1em 0
+        }
+
+        .markdown a {
+            color: var(--accent-soft);
+            text-underline-offset: 3px
+        }
+
+        .markdown strong {
+            color: #f0e9f7
+        }
+
+        .markdown code {
+            color: #ead8ff;
+            background: #ffffff0a;
+            border: 1px solid var(--line);
+            padding: 2px 5px;
+            font-size: .92em
+        }
+
+        .markdown pre,
+        .source {
+            overflow: auto;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            background: #08060d;
+            border: 1px solid var(--line);
+            padding: 18px;
+            color: #cfc5d9;
+            font: 11px/1.75 ui-monospace, SFMono-Regular, Consolas, monospace
+        }
+
+        .markdown blockquote {
+            margin: 17px 0;
+            padding: 7px 17px;
+            border-left: 2px solid var(--accent);
+            color: #b6adbf;
+            background: color-mix(in srgb, var(--accent), transparent 96%)
+        }
+
+        .markdown hr {
+            border: 0;
+            border-top: 1px solid var(--line);
+            margin: 26px 0
+        }
+
+        .markdown ul,
+        .markdown ol {
+            padding-left: 24px
+        }
+
+        .markdown li {
+            margin: 5px 0
+        }
+
+        .table-wrap {
+            overflow: auto;
+            margin: 18px 0
+        }
+
+        .markdown table {
+            border-collapse: collapse;
+            min-width: 100%;
+            font-size: 11px
+        }
+
+        .markdown th,
+        .markdown td {
+            text-align: left;
+            vertical-align: top;
+            padding: 10px 12px;
+            border: 1px solid var(--line)
+        }
+
+        .markdown th {
+            background: #ffffff08;
+            color: #eee7f5
+        }
+
+        .markdown td {
+            color: #beb5c8
+        }
+
+        .status {
+            color: var(--muted);
+            font-size: 12px
+        }
+
+        .status.error {
+            color: #ff879c
+        }
+
+        .footer {
+            border-top: 1px solid var(--line);
+            padding: 18px 0 28px;
+            color: #7e748b;
+            font-size: 10px;
+            display: flex;
+            justify-content: space-between;
+            gap: 16px
+        }
+
+        .footer a {
+            color: #b4a8c0;
+            text-decoration: none
+        }
+
+        @media(max-width:620px) {
+            .shell {
+                width: calc(100% - 30px)
+            }
+
+            .top {
+                min-height: 68px
+            }
+
+            .brand {
+                font-size: 9px;
+                letter-spacing: .1em
+            }
+
+            main {
+                padding: 35px 0 54px
+            }
+
+            .heading {
+                align-items: start;
+                flex-direction: column;
+                margin-bottom: 22px
+            }
+
+            .tools {
+                align-items: start;
+                flex-direction: column;
+                position: static
+            }
+
+            .actions {
+                flex-wrap: wrap
+            }
+
+            .content {
+                padding: 19px
+            }
+
+            .markdown h1 {
+                font-size: 29px
+            }
+
+            .markdown h2 {
+                font-size: 22px
+            }
+
+            .footer {
+                flex-direction: column
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+
+            *,
+            *::before,
+            *::after {
+                transition: none !important
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="top shell"><a class="brand" href="../index.html"><span class="mark"
+                aria-hidden="true">A</span>ARTIFACT VIRTUAL · ASSURANCE</a><a class="back" href="../index.html">←
+            Overview</a></header>
+    <main class="shell">
+        <div class="crumb">Stakeholder library / read-only artifact</div>
+        <div class="heading">
+            <div>
+                <h1 id="title">Loading report…</h1>
+                <p id="subtitle">Preview or inspect the original source.</p>
+            </div>
+        </div>
+        <div class="tools">
+            <div id="file" class="file" aria-live="polite"></div>
+            <div class="actions" role="group" aria-label="Reader mode"><button id="previewButton" class="tab"
+                    type="button" aria-pressed="true">Preview</button><button id="sourceButton" class="tab"
+                    type="button" aria-pressed="false">Raw source</button><a id="pdfButton" class="download" hidden>Open
+                    PDF ↗</a></div>
+        </div>
+        <article id="content" class="content" aria-live="polite">
+            <p class="status">Loading document…</p>
+        </article>
+    </main>
+    <footer class="footer shell"><span>Read-only publication · no edit mode</span><span>© 2026 Artifact Virtual (AV) ·
+            <a href="../LICENSE">License</a></span></footer>
+    <script>
+        (() => {
+            const docs = {
+                'README.md': { title: 'Audit bundle README', kind: 'markdown' },
+                'LICENSE': { title: 'Shared license notice', kind: 'text' },
+                'VERSION': { title: 'Audit bundle version', kind: 'text' },
+                'audit/SYNDICATE_SECURITY_AUDIT_v1.1.0_v4.9.1_2026-12-26.md': { title: 'SYNDICATE · Security audit', kind: 'markdown' },
+                'syndrome/audit/SYNDROME_SECURITY_AUDIT_v1.1.0_v2.5.0_2026-12-26.md': { title: 'SYNDROME · Security audit', kind: 'markdown', pdf: 'syndrome/audit/SYNDROME_SECURITY_AUDIT_v1.1.0_v2.5.0_2026-12-26.pdf' },
+                'zerodrop/audit/ZERODROP_SECURITY_AUDIT_v1.1.0_2026-12-26.md': { title: 'ZeroDrop · Security audit', kind: 'markdown', pdf: 'zerodrop/audit/ZERODROP_SECURITY_AUDIT_v1.1.0_2026-12-26.pdf' },
+                'audit/ECOSYSTEM_LIVE_SETTLEMENT_PROOF_v1.1.0_2026-12-26.md': { title: 'Ecosystem · Live settlement proof', kind: 'markdown' }
+            };
+            const escapeHtml = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+            const params = new URLSearchParams(location.search); const requested = params.get('file') || 'README.md';
+            const doc = docs[requested]; const content = document.getElementById('content'); let raw = ''; let mode = 'preview';
+            document.body.dataset.product = requested.startsWith('syndrome/') ? 'syndrome' : requested.startsWith('zerodrop/') ? 'zerodrop' : 'syndicate';
+            function inline(source) {
+                const held = []; let value = escapeHtml(source);
+                value = value.replace(/`([^`]+)`/g, (_, s) => `\u0000${held.push(`<code>${s}</code>`) - 1}\u0000`);
+                value = value.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, target) => {
+                    const trimmed = target.trim(); let href = null, external = false;
+                    if (/^https?:\/\//i.test(trimmed) || /^mailto:/i.test(trimmed)) { href = trimmed; external = /^https?:/i.test(trimmed); }
+                    else if (/^(\.\.?\/|#)/.test(trimmed)) {
+                        try { const base = new URL('../', location.href); const sourceUrl = new URL(requested, base); const resolved = new URL(trimmed, sourceUrl); if (resolved.origin === base.origin && resolved.pathname.startsWith(base.pathname)) href = resolved.href; } catch { }
+                    }
+                    if (!href) return label;
+                    return `<a href="${escapeHtml(href)}"${external ? ' target="_blank" rel="noopener noreferrer"' : ''}>${label}</a>`;
+                });
+                value = value.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\*([^*]+)\*/g, '<em>$1</em>');
+                return value.replace(/\u0000(\d+)\u0000/g, (_, i) => held[Number(i)] || '');
+            }
+            function renderMarkdown(text) {
+                const lines = text.replace(/\r\n/g, '\n').split('\n'); const out = []; let list = null; let code = false; let codeLines = [];
+                const close = () => { if (list) { out.push(`</${list}>`); list = null; } };
+                for (let i = 0; i < lines.length; i++) {
+                    const line = lines[i], t = line.trim();
+                    if (t.startsWith('```')) { if (!code) { close(); code = true; codeLines = []; } else { out.push(`<pre>${escapeHtml(codeLines.join('\n'))}</pre>`); code = false; } continue; }
+                    if (code) { codeLines.push(line); continue; }
+                    if (!t) { close(); continue; }
+                    if (t.startsWith('|') && i + 1 < lines.length && /^\|?\s*:?-{3,}/.test(lines[i + 1].trim())) {
+                        close(); const split = r => r.trim().replace(/^\||\|$/g, '').split('|').map(x => x.trim()); const head = split(line), rows = []; i += 2; while (i < lines.length && lines[i].trim().startsWith('|')) rows.push(split(lines[i++])); i--;
+                        out.push(`<div class="table-wrap"><table><thead><tr>${head.map(x => `<th>${inline(x)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(x => `<td>${inline(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`); continue;
+                    }
+                    if (/^---+$/.test(t)) { close(); out.push('<hr>'); continue; }
+                    const h = t.match(/^(#{1,4})\s+(.*)$/); if (h) { close(); const n = h[1].length; out.push(`<h${n}>${inline(h[2])}</h${n}>`); continue; }
+                    if (t.startsWith('>')) { close(); out.push(`<blockquote>${inline(t.replace(/^>\s?/, ''))}</blockquote>`); continue; }
+                    const li = t.match(/^([-*]|\d+\.)\s+(.*)$/); if (li) { const type = /^\d/.test(li[1]) ? 'ol' : 'ul'; if (type !== list) { close(); list = type; out.push(`<${type}>`); } out.push(`<li>${inline(li[2])}</li>`); continue; }
+                    close(); out.push(`<p>${inline(t)}</p>`);
+                }
+                close(); if (code) out.push(`<pre>${escapeHtml(codeLines.join('\n'))}</pre>`); return out.join('\n');
+            }
+            function setMode(next) { mode = next; document.getElementById('previewButton').setAttribute('aria-pressed', String(mode === 'preview')); document.getElementById('sourceButton').setAttribute('aria-pressed', String(mode === 'source')); content.innerHTML = mode === 'preview' && doc.kind === 'markdown' ? `<div class="markdown">${renderMarkdown(raw)}</div>` : `<pre class="source">${escapeHtml(raw)}</pre>`; }
+            document.getElementById('previewButton').addEventListener('click', () => setMode('preview'));
+            document.getElementById('sourceButton').addEventListener('click', () => setMode('source'));
+            if (!doc) { document.getElementById('title').textContent = 'Document unavailable'; content.innerHTML = '<p class="status error">That file is not in the published audit library.</p>'; return; }
+            document.getElementById('title').textContent = doc.title; document.getElementById('file').textContent = requested; document.getElementById('subtitle').textContent = doc.kind === 'markdown' ? 'Formatted reading view or original raw Markdown · read-only.' : 'Plain-text artifact · read-only.';
+            if (doc.kind !== 'markdown') { document.getElementById('previewButton').hidden = true; document.getElementById('sourceButton').hidden = true; }
+            if (doc.pdf) { const pdf = new URL(doc.pdf, new URL('../', location.href)); const btn = document.getElementById('pdfButton'); btn.href = pdf.href; btn.target = '_blank'; btn.rel = 'noopener noreferrer'; btn.hidden = false; }
+            fetch(new URL(requested, new URL('../', location.href)), { cache: 'no-store' }).then(r => { if (!r.ok) throw Error(`HTTP ${r.status}`); return r.text(); }).then(text => { raw = text; setMode('preview'); }).catch(err => { content.innerHTML = `<p class="status error">Unable to load this document (${escapeHtml(err.message)}). Serve the bundle over HTTP to use the reader.</p>`; });
+        })();
+    </script>
+</body>
+
+</html>
