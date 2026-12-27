@@ -1,0 +1,40 @@
+$schema: https://api.gitbook.com/gitbook-docs.yaml
+version: 1
+site:
+  title: SYNDICATE · Stakeholder Data Room
+  structure:
+    - type: space
+      key: space-stakeholders
+      title: Stakeholder Portal
+      path: .
+      default: true
+      content:
+        directory: .
+        language: en
+        pages:
+          - title: Executive Data Room Overview
+            path: README.md
+          - title: Executive Charter & Market Thesis
+            path: 01-executive-charter-and-market-thesis.md
+          - title: Governance Council & ISO14 Transition
+            path: 02-governance-council-and-x14-transition.md
+          - title: Tokenomics & Multi-Chain Treasury
+            path: 03-tokenomics-and-multi-chain-treasury.md
+          - title: Protocol Whitepapers
+            path: 11-protocol-whitepapers.md
+          - title: The Value Flywheel
+            path: 12-protocol-flywheel-and-value-accrual.md
+          - title: Financial Architecture, Payments & Unit Model
+            path: 04-financial-architecture-payments-and-unit-economics.md
+          - title: Product & Engineering Roadmap
+            path: 05-product-and-engineering-roadmap.md
+          - title: Technical Architecture & 96D Edge Engine
+            path: 06-technical-architecture-and-edge-ai.md
+          - title: Security Posture & External Audit Summary
+            path: 07-security-posture-and-audit-summary.md
+          - title: Compliance, Privacy & Risk Disclosures
+            path: 08-compliance-privacy-and-risk-disclosures.md
+          - title: Production Operations, SLA & Integrations
+            path: 09-operations-sla-and-integrations.md
+          - title: Stakeholder Onboarding & Due-Diligence FAQ
+            path: 10-stakeholder-onboarding-and-faq.md

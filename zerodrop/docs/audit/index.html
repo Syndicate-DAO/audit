@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ZeroDrop Security Audit v1.1.0 — Verified Report &amp; PDF</title>
+  <style>
+    :root { --bg: #070a0f; --panel: #0e141d; --border: rgba(255,255,255,0.1); --lime: #c6ff3a; --mint: #4ef2b8; --text: #f1f5f9; --muted: #94a3b8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 36px 20px 72px; }
+    .hdr { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px; border-bottom: 1px solid var(--border); padding-bottom: 22px; margin-bottom: 24px; }
+    h1 { margin: 0 0 6px; font-size: 26px; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); font-size: 13px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .badge { display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 10px; background: rgba(198,255,58,0.1); border: 1px solid rgba(198,255,58,0.45); color: var(--lime); font-family: ui-monospace, monospace; font-weight: 700; font-size: 15px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 8px; font-weight: 600; font-size: 13px; text-decoration: none; cursor: pointer; }
+    .btn.primary { background: var(--lime); color: #070a0f; }
+    .btn.ghost { background: var(--panel); color: var(--text); border: 1px solid var(--border); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 24px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+    .card .k { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-family: ui-monospace, monospace; }
+    .card .v { font-size: 16px; font-weight: 700; margin-top: 4px; color: var(--text); }
+    .card .v.lime { color: var(--lime); }
+    table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 28px; font-size: 13px; }
+    th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--border); }
+    th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-family: ui-monospace, monospace; background: rgba(255,255,255,0.03); }
+    .sev { font-family: ui-monospace, monospace; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 5px; }
+    .sev.ok { background: rgba(78,242,184,0.14); color: var(--mint); }
+    .pdf-frame { width: 100%; height: 760px; border: 1px solid var(--border); border-radius: 12px; background: #111827; }
+    .sha { font-family: ui-monospace, monospace; font-size: 11px; color: var(--muted); word-break: break-all; margin-top: 14px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hdr">
+      <div>
+        <h1>ZeroDrop Marketplace — Security Audit v1.1.0</h1>
+        <div class="sub">ZeroDrop v1.1.0 · Base Mainnet SafeL2 v1.5.0 (0x1082...9F9e) · 2026-12-26</div>
+      </div>
+      <div class="badge">RATING: A · 94 / 100</div>
+    </div>
+    <div class="actions">
+      <a class="btn primary" href="./ZERODROP_SECURITY_AUDIT_v1.1.0_2026-12-26.pdf" download>Download Official PDF (ZERODROP_SECURITY_AUDIT_v1.1.0_2026-12-26.pdf)</a>
+      <a class="btn ghost" href="./ZERODROP_SECURITY_AUDIT_v1.1.0_2026-12-26.pdf" target="_blank" rel="noopener noreferrer">Open PDF in New Tab</a>
+      <a class="btn ghost" href="/docs">Back to ZeroDrop Docs</a>
+      <a class="btn ghost" href="/">Open Storefront</a>
+    </div>
+    <div class="grid">
+      <div class="card"><div class="k">Treasury Custody</div><div class="v lime">Base Safe 0x1082...9F9e</div></div>
+      <div class="card"><div class="k">Payment Rails</div><div class="v">Base USDC · WC Pay · CDP Pay</div></div>
+      <div class="card"><div class="k">Coinbase Commerce</div><div class="v lime">100% Retired</div></div>
+      <div class="card"><div class="k">Regression Gate</div><div class="v lime">CI + Build Enforced</div></div>
+    </div>
+    <table>
+      <thead><tr><th>ID</th><th>Area</th><th>Status</th><th>Verified Remediation</th></tr></thead>
+      <tbody>
+        <tr><td>ZD-01</td><td>Treasury Wallet Sync</td><td><span class="sev ok">RESOLVED</span></td><td>STORE_WALLET &amp; NEXT_PUBLIC_STORE_WALLET unified on Base Safe 0x1082C9467488F869Aa64fcb0Dc78CD9BC6319F9e; placeholder STORE_ADDRESS cleared.</td></tr>
+        <tr><td>ZD-02</td><td>TX Replay &amp; JIT Race</td><td><span class="sev ok">RESOLVED</span></td><td>Lowercase txHash normalization, case-insensitive unique index idx_orders_tx_hash_lower, locked amount_usdc check, atomic pre-FoxReload DB claim.</td></tr>
+        <tr><td>ZD-03</td><td>HTTP Headers &amp; Dotfiles</td><td><span class="sev ok">RESOLVED</span></td><td>HSTS, nosniff, Referrer-Policy, Permissions-Policy, X-Frame-Options enforced in next.config.mjs; 403 dotfile guard in middleware.ts.</td></tr>
+        <tr><td>ZD-04</td><td>Payment Rails Hardening</td><td><span class="sev ok">RESOLVED</span></td><td>Coinbase Commerce retired (410); Coinbase Pay CDP Onramp (Ed25519 JWT, rate-limited) + auto token-to-rail checkout live.</td></tr>
+        <tr><td>ZD-05</td><td>Regression &amp; CI Workflows</td><td><span class="sev ok">RESOLVED</span></td><td>scripts/regression-check.mjs wired into npm run build + GitHub Actions CI &amp; versioned release workflows.</td></tr>
+      </tbody>
+    </table>
+    <h2 style="font-size:16px;margin:0 0 12px;">Official PDF Audit Report Preview</h2>
+    <iframe class="pdf-frame" src="./ZERODROP_SECURITY_AUDIT_v1.1.0_2026-12-26.pdf" title="ZeroDrop Security Audit v1.1.0 PDF"></iframe>
+    <div class="sha">
+      PDF SHA-256: 40c3fab748fa641269e5506adf4940a29797cfd8fd5306fe7872ca8ed9d757a6<br/>
+      Markdown SHA-256: 3587c73f39d4aa1f4bc1a5ab6ed93ed5e7e617b95cbe19edbd1c9a079948e02a<br/>
+      Signed-off-by: models/gemini-4-neon · Audit v1.1.0 · 2026-12-26
+    </div>
+  </div>
+</body>
+</html>

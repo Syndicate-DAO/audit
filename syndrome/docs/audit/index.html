@@ -1,0 +1,1106 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SYNDROME — Security Audit Portal</title>
+  <meta name="description" content="Auto-updating standalone security audit portal for SYNDROME DeFi OS with live Markdown preview, source inspection, and executive PDF download." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sx-ink: #000000;
+      --sx-panel: #050506;
+      --sx-panel-2: #0b0b0d;
+      --sx-panel-hover: #101013;
+      --sx-well: #020203;
+      --sx-line: rgba(255, 255, 255, 0.09);
+      --sx-line-2: rgba(255, 255, 255, 0.16);
+      --sx-line-hover: rgba(255, 255, 255, 0.28);
+      --sx-bracket: rgba(255, 255, 255, 0.34);
+      --sx-text: #ffffff;
+      --sx-dim: rgba(255, 255, 255, 0.72);
+      --sx-faint: rgba(255, 255, 255, 0.48);
+      --sx-crimson: #ff173a;
+      --sx-crimson-2: #ff3b58;
+      --sx-crimson-soft: rgba(255, 23, 58, 0.14);
+      --sx-crimson-line: rgba(255, 23, 58, 0.52);
+      --sx-up: #10b981;
+      --sx-up-bright: #34d399;
+      --sx-warn: #d97706;
+      --sx-warn-bright: #fbbf24;
+      --sx-display: 'Chakra Petch', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --sx-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --header-h: 56px;
+      --sidebar-w: 272px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border-radius: 0 !important;
+    }
+
+    html {
+      background: var(--sx-ink);
+      color: var(--sx-text);
+      font-variant-numeric: tabular-nums lining-nums;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100dvh;
+      background-color: var(--sx-ink);
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.085) 1px, transparent 1px),
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 28px 28px, 112px 112px, 112px 112px;
+      font-family: var(--sx-display);
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--sx-text);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--sx-crimson);
+      outline-offset: 2px;
+    }
+
+    button { font-family: inherit; cursor: pointer; }
+
+    /* Top Bar — Clean 3-Zone Contract */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: var(--header-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 0 22px;
+      background: rgba(4, 4, 5, 0.94);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--sx-line);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .menu-btn {
+      display: none;
+      width: 36px;
+      height: 36px;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: 1px solid var(--sx-line-2);
+      color: #ffffff;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .brand-slash { color: var(--sx-crimson); letter-spacing: 0; }
+    .brand-sub { letter-spacing: 0.12em; font-weight: 500; font-size: 12px; color: var(--sx-faint); }
+
+    .topbar-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .top-nav-link {
+      position: relative;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--sx-dim);
+      white-space: nowrap;
+      padding: 4px 0;
+      transition: color 150ms ease;
+    }
+
+    .top-nav-link:hover, .top-nav-link.active { color: #ffffff; }
+    .top-nav-link.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 1px;
+      background: var(--sx-crimson);
+    }
+
+    /* Icon-Only PDF Download Button with Hover Tooltip Label */
+    .icon-pdf-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      background: var(--sx-panel-2);
+      border: 1px solid var(--sx-crimson-line);
+      color: #ffffff;
+      text-decoration: none;
+      flex-shrink: 0;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+
+    .icon-pdf-btn:hover {
+      background: var(--sx-crimson);
+      border-color: var(--sx-crimson);
+      color: #ffffff;
+    }
+
+    .icon-pdf-btn::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      padding: 5px 9px;
+      background: #0b0b0d;
+      border: 1px solid var(--sx-crimson-line);
+      color: #ffffff;
+      font-family: var(--sx-mono);
+      font-size: 11px;
+      line-height: 1.2;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity 150ms ease, transform 150ms ease;
+      z-index: 60;
+    }
+
+    .icon-pdf-btn:hover::after,
+    .icon-pdf-btn:focus-visible::after {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Layout */
+    .layout {
+      display: grid;
+      grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+      max-width: 1560px;
+      margin: 0 auto;
+      min-height: calc(100dvh - var(--header-h));
+    }
+
+    .sidebar {
+      position: sticky;
+      top: var(--header-h);
+      height: calc(100dvh - var(--header-h));
+      overflow-y: auto;
+      padding: 20px 0 28px;
+      background: rgba(5, 5, 6, 0.88);
+      border-right: 1px solid var(--sx-line);
+    }
+
+    .nav-group { margin-bottom: 22px; }
+    .nav-group-label {
+      padding: 0 20px 8px;
+      font-family: var(--sx-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--sx-faint);
+    }
+
+    .nav-list { list-style: none; display: flex; flex-direction: column; }
+
+    .nav-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      min-height: 42px;
+      padding: 8px 18px 8px 20px;
+      border: 0;
+      background: transparent;
+      color: rgba(245, 245, 247, 0.68);
+      font-size: 13px;
+      font-weight: 500;
+      text-align: left;
+      text-decoration: none;
+      transition: color 150ms ease, background 150ms ease;
+    }
+
+    .nav-btn:hover { color: #ffffff; background: rgba(255, 255, 255, 0.03); }
+
+    .nav-btn.active {
+      color: #ffffff;
+      font-weight: 600;
+      background: linear-gradient(90deg, rgba(255, 23, 58, 0.18) 0%, rgba(255, 23, 58, 0.05) 48%, rgba(255, 23, 58, 0) 96%);
+    }
+
+    .nav-btn.active::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--sx-crimson);
+      box-shadow: 2px 0 12px rgba(255, 23, 58, 0.65);
+    }
+
+    .nav-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+    .nav-num { font-family: var(--sx-mono); font-size: 10px; color: var(--sx-faint); flex-shrink: 0; }
+    .nav-btn.active .nav-num { color: var(--sx-crimson-2); }
+
+    .sidebar-foot {
+      margin: 20px 20px 0;
+      padding-top: 14px;
+      border-top: 1px solid var(--sx-line);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-family: var(--sx-mono);
+      font-size: 11px;
+      color: var(--sx-faint);
+    }
+
+    /* Main */
+    .main {
+      min-width: 0;
+      padding: 32px clamp(20px, 4vw, 56px) 72px;
+    }
+
+    /* Hero Summary Frame */
+    .hero-frame {
+      position: relative;
+      background: var(--sx-panel);
+      border: 1px solid var(--sx-line-2);
+      padding: 26px 28px;
+      margin-bottom: 26px;
+    }
+
+    .hero-frame::before, .hero-frame::after {
+      content: "";
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      pointer-events: none;
+    }
+
+    .hero-frame::before {
+      top: -1px; left: -1px;
+      border-top: 1.5px solid var(--sx-crimson);
+      border-left: 1.5px solid var(--sx-crimson);
+    }
+
+    .hero-frame::after {
+      bottom: -1px; right: -1px;
+      border-bottom: 1.5px solid var(--sx-bracket);
+      border-right: 1.5px solid var(--sx-bracket);
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--sx-line);
+    }
+
+    .hero-title {
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 700;
+      line-height: 1.15;
+      color: #ffffff;
+      margin-bottom: 6px;
+      text-wrap: balance;
+    }
+
+    .hero-meta {
+      font-family: var(--sx-mono);
+      font-size: 12px;
+      color: var(--sx-faint);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .rating-block {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 18px;
+      background: var(--sx-well);
+      border: 1px solid var(--sx-crimson-line);
+    }
+
+    .grade-big {
+      font-size: 40px;
+      font-weight: 700;
+      line-height: 1;
+      color: #ffffff;
+    }
+
+    .score-stack {
+      display: flex;
+      flex-direction: column;
+      font-family: var(--sx-mono);
+      font-size: 12px;
+      color: var(--sx-dim);
+    }
+
+    .score-stack strong {
+      font-size: 16px;
+      color: var(--sx-crimson-2);
+    }
+
+    .meter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px 28px;
+      margin-top: 20px;
+    }
+
+    .meter-row { display: flex; flex-direction: column; gap: 6px; }
+    .meter-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--sx-dim);
+    }
+    .meter-top strong { font-family: var(--sx-mono); color: #ffffff; }
+    .meter-track { height: 4px; background: rgba(255,255,255,0.08); }
+    .meter-fill { height: 100%; background: var(--sx-crimson); }
+    .meter-fill.good { background: var(--sx-up); }
+    .meter-fill.warn { background: var(--sx-warn); }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px 16px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--sx-line);
+    }
+
+    .file-meta {
+      font-family: var(--sx-mono);
+      font-size: 12px;
+      color: var(--sx-faint);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      border: 1px solid var(--sx-line-2);
+      background: var(--sx-well);
+    }
+
+    .seg-btn {
+      height: 36px;
+      padding: 0 14px;
+      border: 0;
+      background: transparent;
+      color: var(--sx-dim);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+
+    .seg-btn:hover { color: #ffffff; }
+    .seg-btn.active { background: var(--sx-crimson); color: #ffffff; }
+
+    /* Live Banner */
+    .update-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      margin-bottom: 20px;
+      background: var(--sx-panel-2);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      font-family: var(--sx-mono);
+      font-size: 12px;
+      color: var(--sx-up-bright);
+    }
+    .update-banner.show { display: flex; }
+    .update-banner button { background: transparent; border: 0; color: var(--sx-dim); font-family: var(--sx-mono); font-size: 11px; }
+
+    /* Markdown Preview */
+    .md { color: rgba(255, 255, 255, 0.86); font-size: 15px; line-height: 1.72; }
+    .md h1 { font-size: 26px; font-weight: 700; margin: 0 0 16px; color: #ffffff; }
+    .md h2 { font-size: 19px; font-weight: 600; margin: 30px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--sx-line); color: #ffffff; }
+    .md h3 { font-size: 15.5px; font-weight: 600; margin: 22px 0 8px; color: #ffffff; }
+    .md p { margin: 0 0 14px; max-width: 82ch; color: rgba(255,255,255,0.82); }
+    .md ul, .md ol { margin: 0 0 16px 22px; max-width: 80ch; }
+    .md li { margin-bottom: 6px; }
+    .md strong { color: #ffffff; font-weight: 600; }
+    .md hr { border: 0; border-top: 1px solid var(--sx-line); margin: 24px 0; }
+    .md a { color: #ffffff; text-decoration: underline; text-decoration-color: rgba(255,23,58,0.65); text-underline-offset: 3px; }
+    .md a:hover { color: var(--sx-crimson-2); }
+    .md blockquote {
+      margin: 14px 0 18px;
+      padding: 14px 18px;
+      background: var(--sx-panel);
+      border: 1px solid var(--sx-line-2);
+      color: var(--sx-dim);
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+    .md code {
+      font-family: var(--sx-mono);
+      font-size: 0.86em;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 1px 5px;
+      color: #f3f4f6;
+    }
+    .table-scroll {
+      overflow-x: auto;
+      margin: 14px 0 22px;
+      border: 1px solid var(--sx-line-2);
+      background: var(--sx-panel);
+    }
+    .md table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .md th {
+      text-align: left;
+      padding: 10px 12px;
+      font-family: var(--sx-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--sx-faint);
+      background: var(--sx-panel-2);
+      border-bottom: 1px solid var(--sx-line-2);
+      white-space: nowrap;
+    }
+    .md td { padding: 9px 12px; border-bottom: 1px solid var(--sx-line); vertical-align: top; }
+    .md tr:last-child td { border-bottom: 0; }
+    .md tbody tr:hover { background: rgba(255,255,255,0.025); }
+
+    /* Raw Source & PDF Frame */
+    .source-viewer {
+      background: var(--sx-well);
+      border: 1px solid var(--sx-line-2);
+      overflow: hidden;
+    }
+    .source-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 14px;
+      background: var(--sx-panel);
+      border-bottom: 1px solid var(--sx-line);
+      font-family: var(--sx-mono);
+      font-size: 11px;
+      color: var(--sx-faint);
+    }
+    .copy-btn {
+      background: transparent;
+      border: 1px solid var(--sx-line-2);
+      color: var(--sx-dim);
+      font-family: var(--sx-mono);
+      font-size: 10.5px;
+      padding: 3px 9px;
+    }
+    .copy-btn:hover { color: #ffffff; border-color: var(--sx-crimson); }
+    .source-lines { overflow-x: auto; padding: 12px 0; font-family: var(--sx-mono); font-size: 12.5px; line-height: 1.65; }
+    .source-row { display: grid; grid-template-columns: 52px minmax(0, 1fr); padding-right: 14px; }
+    .source-row:hover { background: rgba(255,255,255,0.03); }
+    .line-no { text-align: right; padding-right: 14px; color: rgba(255,255,255,0.28); user-select: none; }
+    .line-code { white-space: pre; color: rgba(255,255,255,0.86); }
+
+    .pdf-frame-wrap {
+      border: 1px solid var(--sx-line-2);
+      background: var(--sx-well);
+    }
+    .pdf-iframe {
+      display: block;
+      width: 100%;
+      height: 78vh;
+      min-height: 540px;
+      border: 0;
+      background: #111113;
+    }
+
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 45;
+      background: rgba(0, 0, 0, 0.78);
+    }
+
+    @media (max-width: 860px) {
+      .menu-btn { display: inline-flex; }
+      .topbar-nav { display: none; }
+      .layout { grid-template-columns: minmax(0, 1fr); }
+      .sidebar {
+        position: fixed; top: 0; left: 0; bottom: 0; height: 100dvh; width: 284px; z-index: 50;
+        transform: translateX(-104%); transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .drawer-backdrop.open { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="Open audit navigation">☰</button>
+      <a href="../" class="brand-link">
+        <span>SYNDROME</span>
+        <span class="brand-slash">/</span>
+        <span class="brand-sub">Audit</span>
+      </a>
+    </div>
+
+    <nav class="topbar-nav" aria-label="Audit portal navigation">
+      <a href="../" class="top-nav-link">Documentation</a>
+      <a href="./" class="top-nav-link active">Audit Suite</a>
+      <a href="../../" class="top-nav-link">Launch dApp</a>
+      <a href="https://syndicate.artifactvirtual.com/docs/" class="top-nav-link" target="_blank" rel="noopener noreferrer">SYNDICATE</a>
+    </nav>
+
+    <a
+      id="headerPdfBtn"
+      class="icon-pdf-btn"
+      href="./SYNDROME_SECURITY_AUDIT_v1.1.0_v2.5.0_2026-12-26.pdf"
+      download
+      data-tooltip="Download Audit PDF"
+      aria-label="Download Audit PDF"
+    >
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+        <path d="M14 2H6v20h12V8z"/>
+        <polyline points="14 2 14 8 20 8"/>
+        <line x1="12" y1="12" x2="12" y2="18"/>
+        <polyline points="9 15 12 18 15 15"/>
+      </svg>
+    </a>
+  </header>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Audit Documents">
+      <div class="nav-group">
+        <div class="nav-group-label">Audit Artifacts</div>
+        <ul class="nav-list" id="navArtifacts"></ul>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Cross-Links</div>
+        <ul class="nav-list">
+          <li><a class="nav-btn" href="../"><span class="nav-title">SYNDROME Docs Portal</span><span class="nav-num">←</span></a></li>
+          <li><a class="nav-btn" href="../#security"><span class="nav-title">Security Policy</span><span class="nav-num">↗</span></a></li>
+          <li><a class="nav-btn" href="../#risk-disclosure"><span class="nav-title">Risk Disclosure</span><span class="nav-num">↗</span></a></li>
+          <li><a class="nav-btn" href="../#terms"><span class="nav-title">Terms of Use</span><span class="nav-num">↗</span></a></li>
+        </ul>
+      </div>
+      <div class="sidebar-foot">
+        <span id="footVersion">Audit Suite v1.1.0</span>
+        <span id="footApp">SYNDROME v2.5.0</span>
+        <span id="syncModeLabel">Auto-Sync · Live</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <section class="hero-frame" id="auditHero">
+        <div class="hero-top">
+          <div>
+            <h1 class="hero-title">SYNDROME Security Audit</h1>
+            <div class="hero-meta">
+              <span id="heroAuditVer">Audit v1.1.0</span>
+              <span>·</span>
+              <span id="heroAppVer">SYNDROME v2.5.0</span>
+              <span>·</span>
+              <span id="heroDate">2026-12-26</span>
+              <span>·</span>
+              <span id="heroCommit">Commit 092a4f1</span>
+            </div>
+          </div>
+          <div class="rating-block">
+            <span class="grade-big" id="heroGrade">A</span>
+            <div class="score-stack">
+              <strong id="heroScore">93/100</strong>
+              <span>Composite Score</span>
+            </div>
+          </div>
+        </div>
+        <div class="meter-grid" id="heroMeters"></div>
+      </section>
+
+      <div class="update-banner" id="updateBanner" role="status" aria-live="polite">
+        <span id="updateBannerText">Audit artifact updated live.</span>
+        <button type="button" id="dismissBannerBtn">Dismiss</button>
+      </div>
+
+      <div class="toolbar">
+        <div class="file-meta" id="activeFileMeta">Loading…</div>
+        <div class="toolbar-actions">
+          <div class="seg-group" role="tablist" aria-label="Audit display mode">
+            <button type="button" class="seg-btn active" id="modePreview" role="tab" aria-selected="true">Preview</button>
+            <button type="button" class="seg-btn" id="modeSource" role="tab" aria-selected="false">Source</button>
+            <button type="button" class="seg-btn" id="modePdf" role="tab" aria-selected="false">PDF</button>
+          </div>
+          <a
+            id="toolbarPdfBtn"
+            class="icon-pdf-btn"
+            href="./SYNDROME_SECURITY_AUDIT_v1.1.0_v2.5.0_2026-12-26.pdf"
+            download
+            data-tooltip="Download Audit PDF"
+            aria-label="Download Audit PDF"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+              <path d="M12 3v12"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="5" y1="20" x2="19" y2="20"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <article class="md" id="previewPane"><p>Loading live audit report…</p></article>
+      <div id="sourcePane" style="display:none;"></div>
+      <div id="pdfPane" style="display:none;">
+        <div class="pdf-frame-wrap">
+          <iframe class="pdf-iframe" id="pdfIframe" title="SYNDROME Security Audit PDF"></iframe>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const state = {
+        manifest: null,
+        items: [],
+        activeFile: null,
+        viewMode: 'preview',
+        cache: new Map(),
+        hashes: new Map(),
+        pollTimer: null,
+        bannerTimer: null,
+      };
+
+      const FALLBACK_ITEMS = [
+        { file: 'SYNDROME_SECURITY_AUDIT_v1.1.0_v2.5.0_2026-12-26.md', title: 'Security Audit Report (v1.1.0)', kind: 'markdown' },
+        { file: 'README.md', title: 'Audit Suite Index', kind: 'markdown' },
+        { file: 'prompt_v1.1.0_2026-12-26.txt', title: 'Prompt & Model Signature (v1.1.0)', kind: 'text' },
+        { file: 'VERSION', title: 'Audit Suite Version', kind: 'version' },
+      ];
+
+      const elNav = document.getElementById('navArtifacts');
+      const elMeta = document.getElementById('activeFileMeta');
+      const elPreview = document.getElementById('previewPane');
+      const elSource = document.getElementById('sourcePane');
+      const elPdfPane = document.getElementById('pdfPane');
+      const elPdfIframe = document.getElementById('pdfIframe');
+      const elHeaderPdf = document.getElementById('headerPdfBtn');
+      const elToolbarPdf = document.getElementById('toolbarPdfBtn');
+      const elModePreview = document.getElementById('modePreview');
+      const elModeSource = document.getElementById('modeSource');
+      const elModePdf = document.getElementById('modePdf');
+      const elSync = document.getElementById('syncModeLabel');
+      const elBanner = document.getElementById('updateBanner');
+      const elBannerText = document.getElementById('updateBannerText');
+      const elSidebar = document.getElementById('sidebar');
+      const elBackdrop = document.getElementById('drawerBackdrop');
+
+      function esc(str) {
+        return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      function safeUrl(raw) {
+        const clean = String(raw || '').trim();
+        if (/^(https?:\/\/|mailto:|\/|\.\/|\.\.\/|#)/i.test(clean)) return clean;
+        return '#';
+      }
+
+      function shortTime(ms) {
+        return new Date(ms || Date.now()).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      }
+
+      function showBanner(msg) {
+        elBannerText.textContent = msg;
+        elBanner.classList.add('show');
+        if (state.bannerTimer) clearTimeout(state.bannerTimer);
+        state.bannerTimer = setTimeout(() => elBanner.classList.remove('show'), 4500);
+      }
+
+      function renderInline(md) {
+        let out = esc(md);
+        const tokens = [];
+        out = out.replace(/`([^`]+)`/g, (_, c) => {
+          const i = tokens.push(`<code>${c}</code>`) - 1;
+          return `\u0000C${i}\u0000`;
+        });
+        out = out.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, href) => {
+          const clean = href.trim();
+          const url = safeUrl(clean);
+          if (url === '#') return label;
+          const external = /^https?:\/\//i.test(url);
+          return `<a href="${esc(url)}"${external ? ' target="_blank" rel="noopener noreferrer"' : ''}>${label}</a>`;
+        });
+        out = out.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+        out = out.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+        return out.replace(/\u0000C(\d+)\u0000/g, (_, i) => tokens[Number(i)] || '');
+      }
+
+      function parseMarkdown(raw) {
+        const lines = String(raw || '').replace(/\r\n/g, '\n').split('\n');
+        const html = [];
+        let listType = null;
+        const closeList = () => { if (listType) { html.push(`</${listType}>`); listType = null; } };
+
+        for (let i = 0; i < lines.length; i++) {
+          const line = lines[i];
+          const trim = line.trim();
+          if (!trim) { closeList(); continue; }
+
+          if (trim.startsWith('|') && i + 1 < lines.length && lines[i + 1].trim().startsWith('|') && lines[i + 1].includes('---')) {
+            closeList();
+            const splitRow = (r) => r.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
+            const headers = splitRow(line);
+            const rows = [];
+            i += 2;
+            while (i < lines.length && lines[i].trim().startsWith('|')) { rows.push(splitRow(lines[i])); i++; }
+            i--;
+            html.push('<div class="table-scroll"><table><thead><tr>');
+            headers.forEach((h) => html.push(`<th>${renderInline(h)}</th>`));
+            html.push('</tr></thead><tbody>');
+            rows.forEach((r) => {
+              html.push('<tr>');
+              r.forEach((c) => html.push(`<td>${renderInline(c)}</td>`));
+              html.push('</tr>');
+            });
+            html.push('</tbody></table></div>');
+            continue;
+          }
+
+          if (/^---+$/.test(trim)) { closeList(); html.push('<hr />'); continue; }
+          if (line.startsWith('### ')) { closeList(); html.push(`<h3>${renderInline(line.slice(4).trim())}</h3>`); continue; }
+          if (line.startsWith('## ')) { closeList(); html.push(`<h2>${renderInline(line.slice(3).trim())}</h2>`); continue; }
+          if (line.startsWith('# ')) { closeList(); html.push(`<h1>${renderInline(line.slice(2).trim())}</h1>`); continue; }
+          if (trim.startsWith('>')) {
+            closeList();
+            const q = [];
+            while (i < lines.length && lines[i].trim().startsWith('>')) { q.push(lines[i].trim().replace(/^>\s?/, '')); i++; }
+            i--;
+            html.push(`<blockquote>${q.map(renderInline).join('<br />')}</blockquote>`);
+            continue;
+          }
+          if (/^[-*]\s+/.test(trim)) {
+            if (listType !== 'ul') { closeList(); html.push('<ul>'); listType = 'ul'; }
+            html.push(`<li>${renderInline(trim.replace(/^[-*]\s+/, ''))}</li>`);
+            continue;
+          }
+          if (/^\d+\.\s+/.test(trim)) {
+            if (listType !== 'ol') { closeList(); html.push('<ol>'); listType = 'ol'; }
+            html.push(`<li>${renderInline(trim.replace(/^\d+\.\s+/, ''))}</li>`);
+            continue;
+          }
+          closeList();
+          html.push(`<p>${renderInline(trim)}</p>`);
+        }
+        closeList();
+        return html.join('\n');
+      }
+
+      function updateHeroFromReport(raw) {
+        const text = String(raw || '');
+        const ratingMatch = text.match(/Overall Rating:\*\*\s*\*{0,2}`?([A-F][+-]?)`?\*{0,2}\s*\(`?(\d+\s*\/\s*100)`?\)/i);
+        const commitMatch = text.match(/Commit Audited:\*\*[^\n]*?`([a-f0-9]{7,40})`/i);
+        const auditVerMatch = text.match(/Audit Suite Version:\*\*\s*`?(v?\d+\.\d+\.\d+)`?/i);
+        const appVerMatch = text.match(/Target App Version:\*\*\s*`?(?:SYNDROME\s*)?(v?\d+\.\d+\.\d+)`?/i);
+        const dateMatch = text.match(/Date:\*\*\s*`?(\d{4}-\d{2}-\d{2})`?/i) || (state.activeFile || '').match(/(\d{4}-\d{2}-\d{2})/);
+
+        if (ratingMatch) {
+          document.getElementById('heroGrade').textContent = ratingMatch[1].toUpperCase();
+          document.getElementById('heroScore').textContent = ratingMatch[2].replace(/\s+/g, '');
+        }
+        if (commitMatch) document.getElementById('heroCommit').textContent = `Commit ${commitMatch[1]}`;
+        if (auditVerMatch) {
+          document.getElementById('heroAuditVer').textContent = `Audit ${auditVerMatch[1]}`;
+          document.getElementById('footVersion').textContent = `Audit Suite ${auditVerMatch[1]}`;
+        }
+        if (appVerMatch) {
+          document.getElementById('heroAppVer').textContent = `SYNDROME ${appVerMatch[1]}`;
+          document.getElementById('footApp').textContent = `SYNDROME ${appVerMatch[1]}`;
+        }
+        if (dateMatch) document.getElementById('heroDate').textContent = dateMatch[1];
+
+        const section = text.match(/##\s*2\.\s*Score Breakdown[\s\S]*?(?=\n##\s|$)/i);
+        const metersEl = document.getElementById('heroMeters');
+        if (section) {
+          const lines = section[0].split('\n').filter((l) => l.trim().startsWith('|'));
+          const rows = [];
+          for (let i = 2; i < lines.length; i++) {
+            const cols = lines[i].trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
+            const num = parseInt((cols[1] || '').replace(/[^0-9]/g, ''), 10);
+            if (cols[0] && !Number.isNaN(num)) rows.push({ name: cols[0], score: Math.min(100, Math.max(0, num)) });
+          }
+          if (rows.length) {
+            metersEl.innerHTML = rows.map((r) => {
+              const cls = r.score >= 85 ? 'good' : r.score >= 70 ? '' : 'warn';
+              return `
+                <div class="meter-row">
+                  <div class="meter-top"><span>${esc(r.name)}</span><strong>${r.score} / 100</strong></div>
+                  <div class="meter-track"><div class="meter-fill ${cls}" style="width:${r.score}%"></div></div>
+                </div>`;
+            }).join('');
+          }
+        }
+      }
+
+      async function fetchManifest() {
+        try {
+          const res = await fetch(`../manifest.json?t=${Date.now()}`, { cache: 'no-store' });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return await res.json();
+        } catch {
+          return null;
+        }
+      }
+
+      function stripAuditPrefix(file) {
+        return String(file || '').replace(/^audit\//i, '');
+      }
+
+      async function fetchArtifact(file, force = false) {
+        if (!force && state.cache.has(file)) return state.cache.get(file);
+        const res = await fetch(`./${file}?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const text = await res.text();
+        state.cache.set(file, text);
+        return text;
+      }
+
+      function syncMode() {
+        const mode = state.viewMode;
+        elModePreview.classList.toggle('active', mode === 'preview');
+        elModeSource.classList.toggle('active', mode === 'source');
+        elModePdf.classList.toggle('active', mode === 'pdf');
+        elModePreview.setAttribute('aria-selected', String(mode === 'preview'));
+        elModeSource.setAttribute('aria-selected', String(mode === 'source'));
+        elModePdf.setAttribute('aria-selected', String(mode === 'pdf'));
+        elPreview.style.display = mode === 'preview' ? 'block' : 'none';
+        elSource.style.display = mode === 'source' ? 'block' : 'none';
+        elPdfPane.style.display = mode === 'pdf' ? 'block' : 'none';
+      }
+
+      function setPdfTarget(pdfFile) {
+        const clean = stripAuditPrefix(pdfFile || 'SYNDROME_SECURITY_AUDIT_v1.1.0_v2.5.0_2026-12-26.pdf');
+        const href = `./${clean}`;
+        elHeaderPdf.href = href;
+        elToolbarPdf.href = href;
+        elPdfIframe.src = href;
+      }
+
+      function findLatestReportItem() {
+        const latestRel = stripAuditPrefix(state.manifest?.auditReport || '');
+        if (latestRel) {
+          const exact = state.items.find((i) => i.file === latestRel);
+          if (exact) return exact;
+        }
+        return state.items.find((i) => i.file.includes('SECURITY_AUDIT') && i.kind === 'markdown') || state.items[0];
+      }
+
+      function renderNav() {
+        elNav.innerHTML = '';
+        state.items.forEach((item, idx) => {
+          const li = document.createElement('li');
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'nav-btn' + (item.file === state.activeFile ? ' active' : '');
+          btn.innerHTML = `<span class="nav-title">${esc(item.title)}</span><span class="nav-num">${String(idx + 1).padStart(2, '0')}</span>`;
+          btn.onclick = () => {
+            loadArtifact(item.file);
+            elSidebar.classList.remove('open');
+            elBackdrop.classList.remove('open');
+          };
+          li.appendChild(btn);
+          elNav.appendChild(li);
+        });
+      }
+
+      async function loadArtifact(file, { preserveScroll = false, force = false } = {}) {
+        const item = state.items.find((i) => i.file === file) || state.items[0];
+        if (!item) return;
+        const y = window.scrollY;
+        state.activeFile = item.file;
+        renderNav();
+        elMeta.textContent = `${item.file}${item.sha256 ? ` · SHA-256 ${item.sha256}` : ''}`;
+
+        try {
+          const raw = await fetchArtifact(item.file, force);
+          if (item.file.includes('SECURITY_AUDIT') && item.kind === 'markdown') {
+            updateHeroFromReport(raw);
+          }
+          if (item.kind === 'markdown') {
+            elPreview.innerHTML = parseMarkdown(raw);
+          } else {
+            elPreview.innerHTML = `<h1>${esc(item.title)}</h1><div class="source-viewer"><div class="source-head"><span>${esc(item.file)}</span></div><div class="source-lines">${raw.replace(/\r\n/g, '\n').split('\n').map((l, i) => `<div class="source-row"><span class="line-no">${i + 1}</span><span class="line-code">${esc(l)}</span></div>`).join('')}</div></div>`;
+          }
+
+          const lines = raw.replace(/\r\n/g, '\n').split('\n');
+          elSource.innerHTML = `
+            <div class="source-viewer">
+              <div class="source-head">
+                <span>${esc(item.file)} · ${lines.length} lines</span>
+                <button type="button" class="copy-btn" id="copyRawBtn">Copy raw</button>
+              </div>
+              <div class="source-lines">${lines.map((l, i) => `<div class="source-row"><span class="line-no">${i + 1}</span><span class="line-code">${esc(l)}</span></div>`).join('')}</div>
+            </div>
+          `;
+          const copyBtn = document.getElementById('copyRawBtn');
+          if (copyBtn) {
+            copyBtn.onclick = () => {
+              navigator.clipboard?.writeText(raw).then(() => {
+                copyBtn.textContent = 'Copied';
+                setTimeout(() => { copyBtn.textContent = 'Copy raw'; }, 1400);
+              }).catch(() => {});
+            };
+          }
+          syncMode();
+          window.scrollTo({ top: preserveScroll ? y : 0, behavior: 'instant' });
+        } catch (err) {
+          elPreview.innerHTML = `<p>Unable to load <code>${esc(item.file)}</code> (${esc(err.message)}).</p>`;
+        }
+      }
+
+      function applyManifest(manifest) {
+        if (!manifest || !Array.isArray(manifest.docs)) return;
+        const auditEntries = manifest.docs
+          .filter((d) => d.file.toLowerCase().startsWith('audit/') && d.kind !== 'pdf')
+          .map((d) => ({
+            file: stripAuditPrefix(d.file),
+            title: d.title.replace(/^SYNDROME DeFi OS —\s*/i, '').replace(/\s*\(.*?\)\s*$/, ''),
+            kind: d.kind,
+            sha256: d.sha256,
+          }));
+        state.manifest = manifest;
+        if (auditEntries.length) state.items = auditEntries;
+        if (manifest.auditPdf) setPdfTarget(manifest.auditPdf);
+      }
+
+      async function refreshLive(nextManifest, changedFile) {
+        if (nextManifest) {
+          const prevHashes = new Map(state.items.map((i) => [i.file, i.sha256]));
+          applyManifest(nextManifest);
+          const diff = state.items.some((i) => prevHashes.get(i.file) !== i.sha256);
+          if (!diff) return;
+          state.cache.clear();
+          const reportItem = findLatestReportItem();
+          if (reportItem) {
+            try { updateHeroFromReport(await fetchArtifact(reportItem.file, true)); } catch {}
+          }
+          await loadArtifact(state.activeFile, { preserveScroll: true, force: true });
+          showBanner(`Live audit updated · ${changedFile || state.activeFile} (${shortTime()})`);
+        }
+      }
+
+      function startSync() {
+        if (typeof EventSource !== 'undefined') {
+          try {
+            const es = new EventSource('../events');
+            es.addEventListener('connected', () => {
+              elSync.textContent = 'Auto-Sync · Real-Time SSE';
+            });
+            es.addEventListener('docs-updated', (ev) => {
+              try {
+                const payload = JSON.parse(ev.data || '{}');
+                if (payload.manifest) refreshLive(payload.manifest, payload.file);
+                else fetchManifest().then((m) => refreshLive(m, payload.file));
+              } catch {
+                fetchManifest().then((m) => refreshLive(m));
+              }
+            });
+            es.onerror = () => { es.close(); startPolling(); };
+            return;
+          } catch {}
+        }
+        startPolling();
+      }
+
+      function startPolling() {
+        if (state.pollTimer) return;
+        elSync.textContent = 'Auto-Sync · Live Polling (5s)';
+        state.pollTimer = setInterval(async () => {
+          if (document.hidden) return;
+          const m = await fetchManifest();
+          if (m) {
+            await refreshLive(m);
+          } else if (state.activeFile) {
+            try {
+              const latest = await fetchArtifact(state.activeFile, true);
+              const prev = state.hashes.get(state.activeFile);
+              if (prev && prev !== latest) {
+                state.hashes.set(state.activeFile, latest);
+                await loadArtifact(state.activeFile, { preserveScroll: true, force: false });
+                showBanner(`Live audit updated · ${state.activeFile} (${shortTime()})`);
+              } else {
+                state.hashes.set(state.activeFile, latest);
+              }
+            } catch {}
+          }
+        }, 5000);
+      }
+
+      document.getElementById('menuBtn').onclick = () => { elSidebar.classList.toggle('open'); elBackdrop.classList.toggle('open'); };
+      elBackdrop.onclick = () => { elSidebar.classList.remove('open'); elBackdrop.classList.remove('open'); };
+      document.getElementById('dismissBannerBtn').onclick = () => elBanner.classList.remove('show');
+      elModePreview.onclick = () => { state.viewMode = 'preview'; syncMode(); };
+      elModeSource.onclick = () => { state.viewMode = 'source'; syncMode(); };
+      elModePdf.onclick = () => { state.viewMode = 'pdf'; syncMode(); };
+
+      (async function init() {
+        state.items = FALLBACK_ITEMS;
+        const manifest = await fetchManifest();
+        if (manifest) applyManifest(manifest);
+        else setPdfTarget('SYNDROME_SECURITY_AUDIT_v1.1.0_v2.5.0_2026-12-26.pdf');
+
+        const reportItem = findLatestReportItem();
+        await loadArtifact(reportItem.file);
+        startSync();
+      })();
+    })();
+  </script>
+</body>
+</html>

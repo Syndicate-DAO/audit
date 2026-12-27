@@ -1,0 +1,1993 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SYNDROME — Documentation</title>
+  <meta name="description" content="Auto-updating technical documentation, legal disclosures, and security audit portal for SYNDROME — the standalone 6-chain DeFi Operating System." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sx-ink: #000000;
+      --sx-ink-2: #030304;
+      --sx-panel: #050506;
+      --sx-panel-2: #0b0b0d;
+      --sx-panel-hover: #101013;
+      --sx-well: #020203;
+      --sx-line: rgba(255, 255, 255, 0.09);
+      --sx-line-2: rgba(255, 255, 255, 0.16);
+      --sx-line-hover: rgba(255, 255, 255, 0.28);
+      --sx-bracket: rgba(255, 255, 255, 0.34);
+      --sx-text: #ffffff;
+      --sx-dim: rgba(255, 255, 255, 0.72);
+      --sx-faint: rgba(255, 255, 255, 0.48);
+      --sx-crimson: #ff173a;
+      --sx-crimson-2: #ff3b58;
+      --sx-crimson-soft: rgba(255, 23, 58, 0.14);
+      --sx-crimson-line: rgba(255, 23, 58, 0.52);
+      --sx-crimson-glow: 0 0 12px rgba(255, 23, 58, 0.45);
+      --sx-up: #10b981;
+      --sx-up-bright: #34d399;
+      --sx-warn: #d97706;
+      --sx-warn-bright: #fbbf24;
+      --sx-display: 'Chakra Petch', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --sx-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --header-h: 56px;
+      --sidebar-w: 268px;
+      --toc-w: 224px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border-radius: 0 !important;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--sx-ink);
+      color: var(--sx-text);
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+
+    body {
+      min-height: 100dvh;
+      background-color: var(--sx-ink);
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.085) 1px, transparent 1px),
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 28px 28px, 112px 112px, 112px 112px;
+      color: var(--sx-text);
+      font-family: var(--sx-display);
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--sx-crimson);
+      outline-offset: 2px;
+    }
+
+    ::selection {
+      background: rgba(255, 23, 58, 0.36);
+      color: #ffffff;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    a {
+      color: var(--sx-text);
+    }
+
+    /* Top Bar — Clean 3-Zone Contract */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: var(--header-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 0 22px;
+      background: rgba(4, 4, 5, 0.94);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--sx-line);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex-shrink: 0;
+    }
+
+    .menu-btn {
+      display: none;
+      width: 36px;
+      height: 36px;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: 1px solid var(--sx-line-2);
+      color: var(--sx-text);
+      font-size: 15px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #ffffff;
+      font-family: var(--sx-display);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-link span.doc-label {
+      letter-spacing: 0.12em;
+      font-weight: 500;
+      font-size: 12px;
+      color: var(--sx-faint);
+    }
+
+    .brand-slash {
+      color: var(--sx-crimson);
+      letter-spacing: 0;
+      font-weight: 600;
+    }
+
+    .topbar-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      min-width: 0;
+    }
+
+    .top-nav-link {
+      position: relative;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--sx-dim);
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding: 4px 0;
+      transition: color 160ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .top-nav-link:hover,
+    .top-nav-link.active {
+      color: #ffffff;
+    }
+
+    .top-nav-link.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 1px;
+      background: var(--sx-crimson);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .search-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      height: 34px;
+      padding: 0 12px;
+      background: var(--sx-panel-2);
+      border: 1px solid var(--sx-line-2);
+      color: var(--sx-dim);
+      font-size: 12px;
+      font-family: var(--sx-mono);
+      white-space: nowrap;
+      transition: border-color 160ms ease, color 160ms ease;
+    }
+
+    .search-trigger:hover {
+      border-color: var(--sx-line-hover);
+      color: #ffffff;
+    }
+
+    .kbd {
+      font-size: 10px;
+      color: var(--sx-faint);
+      font-family: var(--sx-mono);
+    }
+
+    /* Icon-Only PDF Download Button with Hover Tooltip Label */
+    .icon-pdf-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      background: var(--sx-panel-2);
+      border: 1px solid var(--sx-line-2);
+      color: #ffffff;
+      text-decoration: none;
+      flex-shrink: 0;
+      transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+    }
+
+    .icon-pdf-btn:hover {
+      border-color: var(--sx-crimson);
+      background: var(--sx-crimson-soft);
+      color: var(--sx-crimson-2);
+    }
+
+    .icon-pdf-btn::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      padding: 5px 9px;
+      background: #0b0b0d;
+      border: 1px solid var(--sx-crimson-line);
+      color: #ffffff;
+      font-family: var(--sx-mono);
+      font-size: 11px;
+      line-height: 1.2;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity 150ms ease, transform 150ms ease;
+      z-index: 60;
+    }
+
+    .icon-pdf-btn.tooltip-top::after {
+      top: auto;
+      bottom: calc(100% + 8px);
+      transform: translateY(4px);
+    }
+
+    .icon-pdf-btn:hover::after,
+    .icon-pdf-btn:focus-visible::after {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .icon-pdf-btn.disabled {
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    /* Main Grid Layout */
+    .layout {
+      display: grid;
+      grid-template-columns: var(--sidebar-w) minmax(0, 1fr) var(--toc-w);
+      max-width: 1560px;
+      margin: 0 auto;
+      min-height: calc(100dvh - var(--header-h));
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: sticky;
+      top: var(--header-h);
+      height: calc(100dvh - var(--header-h));
+      overflow-y: auto;
+      padding: 20px 0 28px;
+      background: rgba(5, 5, 6, 0.88);
+      border-right: 1px solid var(--sx-line);
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255,255,255,0.16) transparent;
+    }
+
+    .nav-group {
+      margin-bottom: 22px;
+    }
+
+    .nav-group-label {
+      padding: 0 20px 8px;
+      font-family: var(--sx-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--sx-faint);
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .nav-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      min-height: 40px;
+      padding: 8px 18px 8px 20px;
+      border: 0;
+      background: transparent;
+      color: rgba(245, 245, 247, 0.68);
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.3;
+      text-align: left;
+      text-decoration: none;
+      transition: color 150ms ease, background 160ms ease;
+    }
+
+    .nav-btn:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .nav-btn.active {
+      color: #ffffff;
+      font-weight: 600;
+      background: linear-gradient(90deg, rgba(255, 23, 58, 0.18) 0%, rgba(255, 23, 58, 0.05) 48%, rgba(255, 23, 58, 0) 96%);
+    }
+
+    .nav-btn.active::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--sx-crimson);
+      box-shadow: 2px 0 12px rgba(255, 23, 58, 0.65);
+    }
+
+    .nav-title {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+
+    .nav-num {
+      font-family: var(--sx-mono);
+      font-size: 10px;
+      color: var(--sx-faint);
+      flex-shrink: 0;
+    }
+
+    .nav-btn.active .nav-num {
+      color: var(--sx-crimson-2);
+    }
+
+    .sidebar-foot {
+      margin: 20px 20px 0;
+      padding-top: 14px;
+      border-top: 1px solid var(--sx-line);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-family: var(--sx-mono);
+      font-size: 11px;
+      color: var(--sx-faint);
+    }
+
+    /* Main Content */
+    .main {
+      min-width: 0;
+      padding: 32px clamp(20px, 4vw, 52px) 72px;
+    }
+
+    .doc-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px 16px;
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--sx-line);
+    }
+
+    .doc-meta-line {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: var(--sx-mono);
+      font-size: 11.5px;
+      color: var(--sx-faint);
+    }
+
+    .doc-meta-line .sep {
+      color: rgba(255, 255, 255, 0.22);
+    }
+
+    .doc-meta-line .accent-meta {
+      color: var(--sx-crimson-2);
+    }
+
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Segmented Preview / Source Toggle */
+    .seg-group {
+      display: inline-flex;
+      border: 1px solid var(--sx-line-2);
+      background: var(--sx-well);
+    }
+
+    .seg-btn {
+      height: 36px;
+      padding: 0 14px;
+      border: 0;
+      background: transparent;
+      color: var(--sx-dim);
+      font-family: var(--sx-display);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+
+    .seg-btn:hover {
+      color: #ffffff;
+    }
+
+    .seg-btn.active {
+      background: var(--sx-crimson);
+      color: #ffffff;
+    }
+
+    /* Live update notice toast */
+    .update-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      margin-bottom: 20px;
+      background: var(--sx-panel-2);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      font-family: var(--sx-mono);
+      font-size: 12px;
+      color: var(--sx-up-bright);
+    }
+
+    .update-banner.show {
+      display: flex;
+    }
+
+    .update-banner button {
+      background: transparent;
+      border: 0;
+      color: var(--sx-dim);
+      font-family: var(--sx-mono);
+      font-size: 11px;
+    }
+
+    /* Tactical Bracket Frame (Single Elevation) */
+    .hud-frame {
+      position: relative;
+      background: var(--sx-panel);
+      border: 1px solid var(--sx-line-2);
+      padding: 20px 22px;
+      margin-bottom: 28px;
+    }
+
+    .hud-frame::before,
+    .hud-frame::after {
+      content: "";
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      pointer-events: none;
+    }
+
+    .hud-frame::before {
+      top: -1px;
+      left: -1px;
+      border-top: 1.5px solid var(--sx-crimson);
+      border-left: 1.5px solid var(--sx-crimson);
+    }
+
+    .hud-frame::after {
+      bottom: -1px;
+      right: -1px;
+      border-bottom: 1.5px solid var(--sx-bracket);
+      border-right: 1.5px solid var(--sx-bracket);
+    }
+
+    /* Audit Executive Strip */
+    .audit-hero-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--sx-line);
+      margin-bottom: 18px;
+    }
+
+    .audit-title-block h2 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .audit-sub {
+      font-family: var(--sx-mono);
+      font-size: 12px;
+      color: var(--sx-faint);
+    }
+
+    .audit-rating-box {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      padding: 8px 16px;
+      background: var(--sx-well);
+      border: 1px solid var(--sx-crimson-line);
+    }
+
+    .audit-grade {
+      font-family: var(--sx-display);
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1;
+      color: #ffffff;
+    }
+
+    .audit-score-val {
+      font-family: var(--sx-mono);
+      font-size: 14px;
+      color: var(--sx-crimson-2);
+    }
+
+    .audit-meters {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px 24px;
+    }
+
+    .meter-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .meter-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--sx-dim);
+    }
+
+    .meter-top strong {
+      font-family: var(--sx-mono);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .meter-track {
+      height: 4px;
+      background: rgba(255, 255, 255, 0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      background: var(--sx-crimson);
+      transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+      transform-origin: left center;
+    }
+
+    .meter-fill.good {
+      background: var(--sx-up);
+    }
+
+    .meter-fill.warn {
+      background: var(--sx-warn);
+    }
+
+    .audit-actions-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--sx-line);
+    }
+
+    .audit-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 36px;
+      padding: 0 14px;
+      background: transparent;
+      border: 1px solid var(--sx-line-2);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: border-color 150ms ease, background-color 150ms ease;
+    }
+
+    .audit-link-btn:hover {
+      border-color: var(--sx-crimson);
+      background: var(--sx-crimson-soft);
+    }
+
+    /* Markdown Typography (70ch max measure for prose) */
+    .md {
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 15px;
+      line-height: 1.72;
+    }
+
+    .md > h1:first-child {
+      margin-top: 0;
+    }
+
+    .md h1 {
+      font-size: clamp(26px, 3vw, 34px);
+      font-weight: 700;
+      line-height: 1.16;
+      letter-spacing: 0.01em;
+      color: #ffffff;
+      margin: 0 0 18px;
+      text-wrap: balance;
+    }
+
+    .md h2 {
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: #ffffff;
+      margin: 34px 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--sx-line);
+      scroll-margin-top: 80px;
+    }
+
+    .md h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #ffffff;
+      margin: 24px 0 10px;
+      scroll-margin-top: 80px;
+    }
+
+    .md p {
+      margin: 0 0 14px;
+      max-width: 78ch;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .md ul, .md ol {
+      margin: 0 0 16px 22px;
+      max-width: 76ch;
+    }
+
+    .md li {
+      margin-bottom: 6px;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .md strong {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .md a {
+      color: #ffffff;
+      text-decoration: underline;
+      text-decoration-color: rgba(255, 23, 58, 0.65);
+      text-underline-offset: 3px;
+    }
+
+    .md a:hover {
+      color: var(--sx-crimson-2);
+    }
+
+    .md hr {
+      border: 0;
+      border-top: 1px solid var(--sx-line);
+      margin: 28px 0;
+    }
+
+    .md blockquote {
+      margin: 16px 0 20px;
+      padding: 14px 18px;
+      background: var(--sx-panel);
+      border: 1px solid var(--sx-line-2);
+      color: var(--sx-dim);
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+
+    .md blockquote p {
+      margin: 0;
+      max-width: none;
+    }
+
+    .md code {
+      font-family: var(--sx-mono);
+      font-size: 0.86em;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 1px 5px;
+      color: #f3f4f6;
+      word-break: break-word;
+    }
+
+    .code-wrap {
+      position: relative;
+      margin: 16px 0 22px;
+      background: var(--sx-well);
+      border: 1px solid var(--sx-line-2);
+    }
+
+    .code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 12px;
+      background: var(--sx-panel);
+      border-bottom: 1px solid var(--sx-line);
+      font-family: var(--sx-mono);
+      font-size: 11px;
+      color: var(--sx-faint);
+    }
+
+    .copy-btn {
+      background: transparent;
+      border: 1px solid var(--sx-line-2);
+      color: var(--sx-dim);
+      font-family: var(--sx-mono);
+      font-size: 10.5px;
+      padding: 3px 8px;
+    }
+
+    .copy-btn:hover {
+      color: #ffffff;
+      border-color: var(--sx-crimson);
+    }
+
+    .md pre {
+      margin: 0;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-family: var(--sx-mono);
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: #f3f4f6;
+    }
+
+    .md pre code {
+      background: none;
+      border: 0;
+      padding: 0;
+      font-size: inherit;
+      word-break: normal;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      margin: 16px 0 22px;
+      border: 1px solid var(--sx-line-2);
+      background: var(--sx-panel);
+    }
+
+    .md table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .md th {
+      text-align: left;
+      padding: 10px 12px;
+      font-family: var(--sx-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--sx-faint);
+      background: var(--sx-panel-2);
+      border-bottom: 1px solid var(--sx-line-2);
+      white-space: nowrap;
+    }
+
+    .md td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--sx-line);
+      color: rgba(255, 255, 255, 0.84);
+      vertical-align: top;
+    }
+
+    .md tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .md tbody tr:hover {
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    /* Raw Source Viewer */
+    .source-viewer {
+      background: var(--sx-well);
+      border: 1px solid var(--sx-line-2);
+      overflow: hidden;
+    }
+
+    .source-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 9px 14px;
+      background: var(--sx-panel);
+      border-bottom: 1px solid var(--sx-line);
+      font-family: var(--sx-mono);
+      font-size: 11px;
+      color: var(--sx-faint);
+    }
+
+    .source-lines {
+      overflow-x: auto;
+      padding: 12px 0;
+      font-family: var(--sx-mono);
+      font-size: 12.5px;
+      line-height: 1.65;
+    }
+
+    .source-row {
+      display: grid;
+      grid-template-columns: 52px minmax(0, 1fr);
+      padding: 0 14px 0 0;
+    }
+
+    .source-row:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .line-no {
+      text-align: right;
+      padding-right: 14px;
+      color: rgba(255, 255, 255, 0.28);
+      user-select: none;
+    }
+
+    .line-code {
+      white-space: pre;
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    /* Pager */
+    .pager {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 44px;
+      padding-top: 22px;
+      border-top: 1px solid var(--sx-line);
+    }
+
+    .pager-btn {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 14px 16px;
+      background: var(--sx-panel);
+      border: 1px solid var(--sx-line-2);
+      color: #ffffff;
+      text-align: left;
+      transition: border-color 150ms ease, background-color 150ms ease;
+    }
+
+    .pager-btn:hover {
+      border-color: var(--sx-crimson);
+      background: var(--sx-panel-hover);
+    }
+
+    .pager-btn.next {
+      text-align: right;
+    }
+
+    .pager-dir {
+      font-family: var(--sx-mono);
+      font-size: 11px;
+      color: var(--sx-faint);
+    }
+
+    .pager-title {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    /* Right TOC Rail */
+    .toc-rail {
+      position: sticky;
+      top: var(--header-h);
+      height: calc(100dvh - var(--header-h));
+      overflow-y: auto;
+      padding: 32px 18px 28px 16px;
+      border-left: 1px solid var(--sx-line);
+    }
+
+    .toc-label {
+      font-family: var(--sx-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--sx-faint);
+      margin-bottom: 12px;
+    }
+
+    .toc-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .toc-list a {
+      display: block;
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: var(--sx-dim);
+      text-decoration: none;
+      transition: color 140ms ease;
+    }
+
+    .toc-list a:hover {
+      color: var(--sx-crimson-2);
+    }
+
+    /* Search Modal */
+    .search-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 12vh 16px 24px;
+      background: rgba(0, 0, 0, 0.86);
+      backdrop-filter: blur(10px);
+    }
+
+    .search-modal.open {
+      display: flex;
+    }
+
+    .search-box {
+      width: min(640px, 100%);
+      background: var(--sx-panel);
+      border: 1px solid var(--sx-line-2);
+    }
+
+    .search-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 14px;
+      border-bottom: 1px solid var(--sx-line);
+    }
+
+    .search-input {
+      width: 100%;
+      height: 48px;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: #ffffff;
+      font-family: var(--sx-mono);
+      font-size: 13.5px;
+    }
+
+    .search-results {
+      max-height: 55vh;
+      overflow-y: auto;
+    }
+
+    .search-item {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      width: 100%;
+      padding: 12px 16px;
+      border: 0;
+      border-bottom: 1px solid var(--sx-line);
+      background: transparent;
+      color: #ffffff;
+      text-align: left;
+    }
+
+    .search-item:hover {
+      background: rgba(255, 23, 58, 0.1);
+    }
+
+    .search-item-title {
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .search-item-meta {
+      font-family: var(--sx-mono);
+      font-size: 11px;
+      color: var(--sx-faint);
+    }
+
+    .search-item-snippet {
+      font-size: 12px;
+      color: var(--sx-dim);
+      line-height: 1.45;
+    }
+
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 45;
+      background: rgba(0, 0, 0, 0.78);
+    }
+
+    @media (max-width: 1140px) {
+      .layout {
+        grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+      }
+      .toc-rail {
+        display: none;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .menu-btn {
+        display: inline-flex;
+      }
+      .topbar-nav {
+        display: none;
+      }
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        height: 100dvh;
+        width: 284px;
+        z-index: 50;
+        transform: translateX(-104%);
+        transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .drawer-backdrop.open {
+        display: block;
+      }
+      .pager {
+        grid-template-columns: 1fr;
+      }
+      .search-trigger span.label-txt,
+      .search-trigger .kbd {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="Open documentation navigation">☰</button>
+      <a href="#overview" class="brand-link" id="brandHome">
+        <span>SYNDROME</span>
+        <span class="brand-slash">/</span>
+        <span class="doc-label">Docs</span>
+      </a>
+    </div>
+
+    <nav class="topbar-nav" aria-label="Primary documentation links">
+      <a href="#overview" class="top-nav-link active" id="navLinkDocs">Documentation</a>
+      <a href="./audit/" class="top-nav-link">Audit Portal</a>
+      <a href="../" class="top-nav-link">Launch dApp</a>
+      <a href="https://syndicate.artifactvirtual.com/docs/" class="top-nav-link" target="_blank" rel="noopener noreferrer">SYNDICATE</a>
+    </nav>
+
+    <div class="topbar-actions">
+      <button type="button" class="search-trigger" id="searchTrigger" aria-label="Search documentation">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span class="label-txt">Search</span>
+        <span class="kbd">⌘K</span>
+      </button>
+      <a
+        id="headerPdfBtn"
+        class="icon-pdf-btn disabled"
+        href="#"
+        download
+        data-tooltip="Download Audit PDF"
+        aria-label="Download Audit PDF"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+          <path d="M14 2H6v20h12V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="12" y1="12" x2="12" y2="18"/>
+          <polyline points="9 15 12 18 15 15"/>
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="SYNDROME Documentation Navigation">
+      <div class="nav-group">
+        <div class="nav-group-label">Core OS</div>
+        <ul class="nav-list" id="navCore"></ul>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Protocol, AI &amp; Ops</div>
+        <ul class="nav-list" id="navInfra"></ul>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Legal &amp; Security</div>
+        <ul class="nav-list" id="navLegal"></ul>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Security Audit</div>
+        <ul class="nav-list" id="navAudit"></ul>
+      </div>
+      <div class="sidebar-foot">
+        <span>SYNDROME v2.5.0</span>
+        <span id="footAuditVer">Audit Suite v1.1.0</span>
+        <span>SYNDICATE Ecosystem v4.9.1</span>
+        <span id="syncModeLabel">Auto-Sync · Live</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="doc-toolbar">
+        <div class="doc-meta-line">
+          <span id="docEyebrow">SYNDROME DeFi OS · v2.5.0</span>
+          <span class="sep">·</span>
+          <span id="docFileMeta">OVERVIEW.md</span>
+          <span class="sep">·</span>
+          <span id="docUpdatedMeta">Syncing…</span>
+        </div>
+
+        <div class="toolbar-right">
+          <div class="seg-group" role="tablist" aria-label="Document display mode">
+            <button type="button" class="seg-btn active" id="modePreview" role="tab" aria-selected="true">Preview</button>
+            <button type="button" class="seg-btn" id="modeSource" role="tab" aria-selected="false">Source</button>
+          </div>
+          <a
+            id="toolbarPdfBtn"
+            class="icon-pdf-btn"
+            href="#"
+            download
+            data-tooltip="Download Audit PDF"
+            aria-label="Download Audit PDF"
+            style="display:none;"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+              <path d="M12 3v12"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="5" y1="20" x2="19" y2="20"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="update-banner" id="updateBanner" role="status" aria-live="polite">
+        <span id="updateBannerText">Document updated live.</span>
+        <button type="button" id="dismissBannerBtn">Dismiss</button>
+      </div>
+
+      <section id="auditSnapshotMount" aria-live="polite"></section>
+
+      <article class="md" id="docContent"><p>Loading SYNDROME documentation…</p></article>
+      <div id="sourceContent" style="display:none;"></div>
+
+      <nav class="pager" id="docPager" aria-label="Chapter pagination"></nav>
+    </main>
+
+    <aside class="toc-rail" aria-label="On this page">
+      <div class="toc-label">On this page</div>
+      <ul class="toc-list" id="tocList"></ul>
+    </aside>
+  </div>
+
+  <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search documentation">
+    <div class="search-box">
+      <div class="search-input-wrap">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--sx-faint);flex-shrink:0" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" class="search-input" id="searchInput" placeholder="Search documentation, audit findings, API, IPFS, terms..." autocomplete="off" />
+        <span class="kbd">ESC</span>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const state = {
+        manifest: null,
+        docs: [],
+        markdownDocs: [],
+        currentId: 'overview',
+        viewMode: 'preview',
+        contentCache: new Map(),
+        hashCache: new Map(),
+        sseActive: false,
+        pollTimer: null,
+        bannerTimer: null,
+      };
+
+      const FALLBACK_MANIFEST = {
+        syndromeVersion: '2.5.0',
+        ecosystemVersion: '4.9.1',
+        auditVersion: '1.1.0',
+        auditRating: 'A',
+        auditScore: '93/100',
+        auditDate: '2026-12-26',
+        auditPdf: 'audit/SYNDROME_SECURITY_AUDIT_v1.1.0_v2.5.0_2026-12-26.pdf',
+        auditPrompt: 'audit/prompt_v1.1.0_2026-12-26.txt',
+        auditReport: 'audit/SYNDROME_SECURITY_AUDIT_v1.1.0_v2.5.0_2026-12-26.md',
+        auditIndex: 'audit/README.md',
+        docs: [
+          { id: 'index', file: 'README.md', title: 'Documentation Index', group: 'core', order: 0, kind: 'markdown' },
+          { id: 'overview', file: 'OVERVIEW.md', title: 'Overview & Ecosystem', group: 'core', order: 1, kind: 'markdown' },
+          { id: 'architecture', file: 'ARCHITECTURE.md', title: 'Architecture & Air-Gap', group: 'core', order: 2, kind: 'markdown' },
+          { id: 'modules', file: 'MODULES_AND_SUITES.md', title: 'Modules & 19-Suite UI', group: 'core', order: 3, kind: 'markdown' },
+          { id: 'cyanide', file: 'CYANIDE_LOCAL_AI.md', title: 'Cyanide Local WebGPU AI', group: 'infra', order: 4, kind: 'markdown' },
+          { id: 'api', file: 'API_AND_MCP.md', title: 'Standalone API & MCP', group: 'infra', order: 5, kind: 'markdown' },
+          { id: 'deployment', file: 'DEPLOYMENT_AND_IPFS.md', title: 'Deployment, IPFS & Edge', group: 'infra', order: 6, kind: 'markdown' },
+          { id: 'changelog', file: 'CHANGELOG.md', title: 'SYNDROME Changelog', group: 'infra', order: 7, kind: 'markdown' },
+          { id: 'terms', file: 'TERMS.md', title: 'Terms of Use (dApp)', group: 'legal', order: 8, kind: 'markdown' },
+          { id: 'privacy', file: 'PRIVACY.md', title: 'Privacy Notice', group: 'legal', order: 9, kind: 'markdown' },
+          { id: 'risk', file: 'RISK_DISCLOSURE.md', title: 'Risk Disclosure', group: 'legal', order: 10, kind: 'markdown' },
+          { id: 'security', file: 'SECURITY.md', title: 'Security Policy', group: 'legal', order: 11, kind: 'markdown' },
+          { id: 'audit-index', file: 'audit/README.md', title: 'Audit Suite Index', group: 'audit', order: 20, kind: 'markdown' },
+          { id: 'audit-report', file: 'audit/SYNDROME_SECURITY_AUDIT_v1.1.0_v2.5.0_2026-12-26.md', title: 'SYNDROME Security Audit (v1.1.0)', group: 'audit', order: 21, kind: 'markdown' },
+          { id: 'audit-prompt', file: 'audit/prompt_v1.1.0_2026-12-26.txt', title: 'Audit Prompt & Signature Log (v1.1.0)', group: 'audit', order: 26, kind: 'text' },
+        ],
+      };
+
+      const elCore = document.getElementById('navCore');
+      const elInfra = document.getElementById('navInfra');
+      const elLegal = document.getElementById('navLegal');
+      const elAudit = document.getElementById('navAudit');
+      const elEyebrow = document.getElementById('docEyebrow');
+      const elFileMeta = document.getElementById('docFileMeta');
+      const elUpdatedMeta = document.getElementById('docUpdatedMeta');
+      const elContent = document.getElementById('docContent');
+      const elSource = document.getElementById('sourceContent');
+      const elSnapshot = document.getElementById('auditSnapshotMount');
+      const elToc = document.getElementById('tocList');
+      const elPager = document.getElementById('docPager');
+      const elHeaderPdf = document.getElementById('headerPdfBtn');
+      const elToolbarPdf = document.getElementById('toolbarPdfBtn');
+      const elFootAudit = document.getElementById('footAuditVer');
+      const elSyncMode = document.getElementById('syncModeLabel');
+      const elBanner = document.getElementById('updateBanner');
+      const elBannerText = document.getElementById('updateBannerText');
+      const elModePreview = document.getElementById('modePreview');
+      const elModeSource = document.getElementById('modeSource');
+      const elSidebar = document.getElementById('sidebar');
+      const elBackdrop = document.getElementById('drawerBackdrop');
+      const elSearchModal = document.getElementById('searchModal');
+      const elSearchInput = document.getElementById('searchInput');
+      const elSearchResults = document.getElementById('searchResults');
+
+      function esc(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function safeUrl(raw) {
+        const clean = String(raw || '').trim();
+        if (/^(https?:\/\/|mailto:|\/|\.\/|\.\.\/|#)/i.test(clean)) return clean;
+        return '#';
+      }
+
+      function slugify(text) {
+        return String(text || '')
+          .toLowerCase()
+          .replace(/<[^>]+>/g, '')
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-|-$/g, '')
+          .slice(0, 64);
+      }
+
+      function shortTime(isoOrMs) {
+        if (!isoOrMs) return 'Live';
+        const d = new Date(isoOrMs);
+        if (Number.isNaN(d.getTime())) return 'Live';
+        return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      }
+
+      function showUpdateBanner(msg) {
+        elBannerText.textContent = msg;
+        elBanner.classList.add('show');
+        if (state.bannerTimer) clearTimeout(state.bannerTimer);
+        state.bannerTimer = setTimeout(() => elBanner.classList.remove('show'), 4500);
+      }
+
+      function renderInline(md, currentFileDir) {
+        let out = esc(md);
+        const codeTokens = [];
+        out = out.replace(/`([^`]+)`/g, (_, code) => {
+          const idx = codeTokens.push(`<code>${code}</code>`) - 1;
+          return `\u0000C${idx}\u0000`;
+        });
+        out = out.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, href) => {
+          const cleaned = href.trim();
+          const resolved = resolveRelativeDocId(cleaned, currentFileDir);
+          if (resolved) {
+            return `<a href="#${esc(resolved)}" data-doc-jump="${esc(resolved)}">${label}</a>`;
+          }
+          const url = safeUrl(cleaned);
+          if (url === '#') return label;
+          const external = /^https?:\/\//i.test(url);
+          const attrs = external ? ' target="_blank" rel="noopener noreferrer"' : '';
+          return `<a href="${esc(url)}"${attrs}>${label}</a>`;
+        });
+        out = out.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+        out = out.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+        out = out.replace(/\u0000C(\d+)\u0000/g, (_, i) => codeTokens[Number(i)] || '');
+        return out;
+      }
+
+      function resolveRelativeDocId(href, baseDir) {
+        if (!href || /^https?:\/\//i.test(href) || href.startsWith('#')) return null;
+        const stripped = href.split('#')[0].replace(/^\.\//, '');
+        const parts = (baseDir ? `${baseDir}/${stripped}` : stripped).split('/');
+        const stack = [];
+        for (const p of parts) {
+          if (!p || p === '.') continue;
+          if (p === '..') {
+            if (stack.length > 0) stack.pop();
+            else return null;
+          } else {
+            stack.push(p);
+          }
+        }
+        const normalized = stack.join('/').toLowerCase();
+        const found = state.docs.find((d) => d.file.toLowerCase() === normalized && d.kind !== 'pdf');
+        return found ? found.id : null;
+      }
+
+      function parseMarkdown(raw, currentFile) {
+        const baseDir = currentFile.includes('/') ? currentFile.slice(0, currentFile.lastIndexOf('/')) : '';
+        const lines = String(raw || '').replace(/\r\n/g, '\n').split('\n');
+        const html = [];
+        const toc = [];
+        let inCode = false;
+        let codeLang = '';
+        let codeBuf = [];
+        let listType = null;
+
+        const closeList = () => {
+          if (listType) {
+            html.push(`</${listType}>`);
+            listType = null;
+          }
+        };
+
+        for (let i = 0; i < lines.length; i++) {
+          const line = lines[i];
+          const trim = line.trim();
+
+          if (trim.startsWith('```')) {
+            if (!inCode) {
+              closeList();
+              inCode = true;
+              codeLang = trim.slice(3).trim() || 'text';
+              codeBuf = [];
+            } else {
+              inCode = false;
+              const codeText = codeBuf.join('\n');
+              html.push(
+                `<div class="code-wrap"><div class="code-head"><span>${esc(codeLang)}</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code>${esc(codeText)}</code></pre></div>`
+              );
+            }
+            continue;
+          }
+
+          if (inCode) {
+            codeBuf.push(line);
+            continue;
+          }
+
+          if (!trim) {
+            closeList();
+            continue;
+          }
+
+          // Tables
+          if (trim.startsWith('|') && i + 1 < lines.length && lines[i + 1].trim().startsWith('|') && lines[i + 1].includes('---')) {
+            closeList();
+            const splitRow = (r) => r.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
+            const headers = splitRow(line);
+            const rows = [];
+            i += 2;
+            while (i < lines.length && lines[i].trim().startsWith('|')) {
+              rows.push(splitRow(lines[i]));
+              i++;
+            }
+            i--;
+            html.push('<div class="table-scroll"><table><thead><tr>');
+            headers.forEach((h) => html.push(`<th>${renderInline(h, baseDir)}</th>`));
+            html.push('</tr></thead><tbody>');
+            rows.forEach((r) => {
+              html.push('<tr>');
+              r.forEach((c) => html.push(`<td>${renderInline(c, baseDir)}</td>`));
+              html.push('</tr>');
+            });
+            html.push('</tbody></table></div>');
+            continue;
+          }
+
+          if (/^---+$/.test(trim)) {
+            closeList();
+            html.push('<hr />');
+            continue;
+          }
+
+          if (line.startsWith('### ')) {
+            closeList();
+            const text = line.slice(4).trim();
+            const id = slugify(text);
+            toc.push({ level: 3, text: text.replace(/[`*]/g, ''), id });
+            html.push(`<h3 id="${esc(id)}">${renderInline(text, baseDir)}</h3>`);
+            continue;
+          }
+
+          if (line.startsWith('## ')) {
+            closeList();
+            const text = line.slice(3).trim();
+            const id = slugify(text);
+            toc.push({ level: 2, text: text.replace(/[`*]/g, ''), id });
+            html.push(`<h2 id="${esc(id)}">${renderInline(text, baseDir)}</h2>`);
+            continue;
+          }
+
+          if (line.startsWith('# ')) {
+            closeList();
+            html.push(`<h1>${renderInline(line.slice(2).trim(), baseDir)}</h1>`);
+            continue;
+          }
+
+          if (trim.startsWith('>')) {
+            closeList();
+            const quoteLines = [];
+            while (i < lines.length && lines[i].trim().startsWith('>')) {
+              quoteLines.push(lines[i].trim().replace(/^>\s?/, ''));
+              i++;
+            }
+            i--;
+            html.push(`<blockquote><p>${quoteLines.map((q) => renderInline(q, baseDir)).join('<br />')}</p></blockquote>`);
+            continue;
+          }
+
+          if (/^[-*]\s+/.test(trim)) {
+            if (listType !== 'ul') {
+              closeList();
+              html.push('<ul>');
+              listType = 'ul';
+            }
+            html.push(`<li>${renderInline(trim.replace(/^[-*]\s+/, ''), baseDir)}</li>`);
+            continue;
+          }
+
+          if (/^\d+\.\s+/.test(trim)) {
+            if (listType !== 'ol') {
+              closeList();
+              html.push('<ol>');
+              listType = 'ol';
+            }
+            html.push(`<li>${renderInline(trim.replace(/^\d+\.\s+/, ''), baseDir)}</li>`);
+            continue;
+          }
+
+          closeList();
+          html.push(`<p>${renderInline(trim, baseDir)}</p>`);
+        }
+
+        closeList();
+        return { html: html.join('\n'), toc };
+      }
+
+      function renderSourceView(raw, doc) {
+        const lines = String(raw || '').replace(/\r\n/g, '\n').split('\n');
+        const rows = lines
+          .map((line, i) => `<div class="source-row"><span class="line-no">${i + 1}</span><span class="line-code">${esc(line)}</span></div>`)
+          .join('');
+        elSource.innerHTML = `
+          <div class="source-viewer">
+            <div class="source-head">
+              <span>${esc(doc.file)} · ${lines.length} lines${doc.sha256 ? ` · SHA-256 ${esc(doc.sha256)}` : ''}</span>
+              <button type="button" class="copy-btn" id="copyRawBtn">Copy raw</button>
+            </div>
+            <div class="source-lines">${rows}</div>
+          </div>
+        `;
+        const btn = document.getElementById('copyRawBtn');
+        if (btn) {
+          btn.onclick = () => {
+            navigator.clipboard?.writeText(raw).then(() => {
+              btn.textContent = 'Copied';
+              setTimeout(() => { btn.textContent = 'Copy raw'; }, 1400);
+            }).catch(() => {});
+          };
+        }
+      }
+
+      function parseAuditSnapshot(raw) {
+        const text = String(raw || '');
+        const ratingMatch = text.match(/Overall Rating:\*\*\s*\*{0,2}`?([A-F][+-]?)`?\*{0,2}\s*\(`?(\d+\s*\/\s*100)`?\)/i);
+        const commitMatch = text.match(/Commit Audited:\*\*[^\n]*?`([a-f0-9]{7,40})`/i);
+        const auditVerMatch = text.match(/Audit Suite Version:\*\*\s*`?(v?\d+\.\d+\.\d+)`?/i);
+        const rows = [];
+        const tableMatch = text.match(/##\s*2\.\s*Score Breakdown[\s\S]*?(?=\n##\s|$)/i);
+        if (tableMatch) {
+          const lines = tableMatch[0].split('\n').filter((l) => l.trim().startsWith('|'));
+          for (let i = 2; i < lines.length; i++) {
+            const cols = lines[i].trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
+            const num = parseInt((cols[1] || '').replace(/[^0-9]/g, ''), 10);
+            if (cols[0] && !Number.isNaN(num)) {
+              rows.push({ name: cols[0], score: Math.min(100, Math.max(0, num)), notes: (cols[2] || '').replace(/`/g, '') });
+            }
+          }
+        }
+        return {
+          rating: ratingMatch ? ratingMatch[1].toUpperCase() : (state.manifest?.auditRating || 'A'),
+          score: ratingMatch ? ratingMatch[2].replace(/\s+/g, '') : (state.manifest?.auditScore || '93/100'),
+          commit: commitMatch ? commitMatch[1] : (state.manifest?.auditCommit || ''),
+          auditVersion: auditVerMatch ? auditVerMatch[1] : (`v${state.manifest?.auditVersion || '1.1.0'}`),
+          categories: rows,
+        };
+      }
+
+      async function renderAuditSnapshot(doc, rawForCurrent) {
+        if (doc.group !== 'audit') {
+          elSnapshot.innerHTML = '';
+          return;
+        }
+        let auditRaw = '';
+        if (state.manifest?.auditReport && doc.file === state.manifest.auditReport) {
+          auditRaw = rawForCurrent;
+        } else if (state.manifest?.auditReport) {
+          try {
+            auditRaw = await fetchFile(state.manifest.auditReport, false);
+          } catch {
+            auditRaw = '';
+          }
+        }
+        const snap = parseAuditSnapshot(auditRaw || rawForCurrent);
+        const pdfHref = state.manifest?.auditPdf ? `./${state.manifest.auditPdf}` : null;
+
+        const metersHtml = snap.categories.length
+          ? `<div class="audit-meters">${snap.categories
+              .map((c) => {
+                const cls = c.score >= 85 ? 'good' : c.score >= 70 ? '' : 'warn';
+                return `
+                  <div class="meter-row">
+                    <div class="meter-top"><span>${esc(c.name)}</span><strong>${c.score} / 100</strong></div>
+                    <div class="meter-track"><div class="meter-fill ${cls}" style="width:${c.score}%"></div></div>
+                  </div>`;
+              })
+              .join('')}</div>`
+          : '';
+
+        elSnapshot.innerHTML = `
+          <div class="hud-frame">
+            <div class="audit-hero-head">
+              <div class="audit-title-block">
+                <h2>SYNDROME Security Audit Snapshot</h2>
+                <div class="audit-sub">${esc(snap.auditVersion)} · Target v${esc(state.manifest?.syndromeVersion || '2.5.0')}${snap.commit ? ` · Commit ${esc(snap.commit)}` : ''} · Live from .md</div>
+              </div>
+              <div class="audit-rating-box">
+                <span class="audit-grade">${esc(snap.rating)}</span>
+                <span class="audit-score-val">${esc(snap.score)}</span>
+              </div>
+            </div>
+            ${metersHtml}
+            <div class="audit-actions-row">
+              <a class="audit-link-btn" href="./audit/">Open Standalone Audit Portal →</a>
+              ${pdfHref ? `
+                <a class="icon-pdf-btn tooltip-top" href="${esc(pdfHref)}" download data-tooltip="Download Audit PDF" aria-label="Download Audit PDF">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+                    <path d="M12 3v12"/>
+                    <polyline points="7 10 12 15 17 10"/>
+                    <line x1="5" y1="20" x2="19" y2="20"/>
+                  </svg>
+                </a>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      async function fetchManifest() {
+        try {
+          const res = await fetch(`./manifest.json?t=${Date.now()}`, { cache: 'no-store' });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return await res.json();
+        } catch {
+          return FALLBACK_MANIFEST;
+        }
+      }
+
+      async function fetchFile(relFile, force = false) {
+        if (!force && state.contentCache.has(relFile)) return state.contentCache.get(relFile);
+        const res = await fetch(`./${relFile}?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const text = await res.text();
+        state.contentCache.set(relFile, text);
+        return text;
+      }
+
+      function applyPdfLinks() {
+        const pdf = state.manifest?.auditPdf;
+        if (pdf) {
+          const href = `./${pdf}`;
+          elHeaderPdf.href = href;
+          elHeaderPdf.classList.remove('disabled');
+          elToolbarPdf.href = href;
+        } else {
+          elHeaderPdf.classList.add('disabled');
+          elToolbarPdf.style.display = 'none';
+        }
+        elFootAudit.textContent = `Audit Suite v${state.manifest?.auditVersion || '1.0.0'}`;
+      }
+
+      function shortNavLabel(doc) {
+        const clean = doc.title
+          .replace(/^SYNDROME\s+/i, '')
+          .replace(/\s*—.*$/, '')
+          .replace(/\s*\(.*?\)\s*$/, '')
+          .trim();
+        return clean || doc.title;
+      }
+
+      function renderNav() {
+        const buckets = { core: elCore, infra: elInfra, legal: elLegal, audit: elAudit };
+        Object.values(buckets).forEach((el) => { el.innerHTML = ''; });
+        let num = 0;
+        state.docs
+          .filter((d) => d.kind === 'markdown' || d.kind === 'text')
+          .forEach((doc) => {
+            const li = document.createElement('li');
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'nav-btn' + (doc.id === state.currentId ? ' active' : '');
+            const idx = String(num++).padStart(2, '0');
+            btn.innerHTML = `<span class="nav-title">${esc(shortNavLabel(doc))}</span><span class="nav-num">${idx}</span>`;
+            btn.onclick = () => {
+              loadDoc(doc.id);
+              closeDrawer();
+            };
+            li.appendChild(btn);
+            (buckets[doc.group] || elCore).appendChild(li);
+          });
+      }
+
+      function renderPager(idx) {
+        const list = state.markdownDocs;
+        const prev = list[idx - 1];
+        const next = list[idx + 1];
+        elPager.innerHTML = `
+          ${prev ? `<button type="button" class="pager-btn" data-jump="${esc(prev.id)}"><span class="pager-dir">← Previous</span><span class="pager-title">${esc(shortNavLabel(prev))}</span></button>` : '<div></div>'}
+          ${next ? `<button type="button" class="pager-btn next" data-jump="${esc(next.id)}"><span class="pager-dir">Next →</span><span class="pager-title">${esc(shortNavLabel(next))}</span></button>` : '<div></div>'}
+        `;
+        elPager.querySelectorAll('[data-jump]').forEach((b) => {
+          b.addEventListener('click', () => loadDoc(b.getAttribute('data-jump')));
+        });
+      }
+
+      function syncModeButtons() {
+        const preview = state.viewMode === 'preview';
+        elModePreview.classList.toggle('active', preview);
+        elModePreview.setAttribute('aria-selected', String(preview));
+        elModeSource.classList.toggle('active', !preview);
+        elModeSource.setAttribute('aria-selected', String(!preview));
+        elContent.style.display = preview ? 'block' : 'none';
+        elSource.style.display = preview ? 'none' : 'block';
+      }
+
+      async function loadDoc(id, { preserveScroll = false, force = false } = {}) {
+        if (!state.markdownDocs.length) return;
+        const idx = Math.max(0, state.markdownDocs.findIndex((d) => d.id === id));
+        const doc = state.markdownDocs[idx];
+        const prevScrollY = window.scrollY;
+        state.currentId = doc.id;
+        if (location.hash !== `#${doc.id}`) {
+          history.replaceState(null, '', `#${doc.id}`);
+        }
+        elEyebrow.textContent = doc.group === 'audit'
+          ? `Security Audit · v${state.manifest?.auditVersion || '1.0.0'}`
+          : `SYNDROME DeFi OS · v${state.manifest?.syndromeVersion || '2.4.8'}`;
+        elFileMeta.textContent = doc.file;
+        elUpdatedMeta.textContent = doc.updatedAt ? `Updated ${shortTime(doc.updatedAt)}` : 'Live';
+        elToolbarPdf.style.display = doc.group === 'audit' && state.manifest?.auditPdf ? 'inline-flex' : 'none';
+
+        renderNav();
+
+        try {
+          const raw = await fetchFile(doc.file, force);
+          await renderAuditSnapshot(doc, raw);
+
+          if (doc.kind === 'text') {
+            const { html, toc } = parseMarkdown('```text\n' + raw + '\n```', doc.file);
+            elContent.innerHTML = `<h1>${esc(doc.title)}</h1>` + html;
+            elToc.innerHTML = toc.map((t) => `<li><a href="#${esc(t.id)}">${esc(t.text)}</a></li>`).join('');
+          } else {
+            const { html, toc } = parseMarkdown(raw, doc.file);
+            elContent.innerHTML = html;
+            elToc.innerHTML = toc
+              .map((t) => `<li style="padding-left:${t.level === 3 ? 12 : 0}px"><a href="#${esc(t.id)}">${esc(t.text)}</a></li>`)
+              .join('');
+          }
+
+          renderSourceView(raw, doc);
+          syncModeButtons();
+
+          elContent.querySelectorAll('[data-doc-jump]').forEach((a) => {
+            a.addEventListener('click', (e) => {
+              e.preventDefault();
+              loadDoc(a.getAttribute('data-doc-jump'));
+            });
+          });
+
+          elContent.querySelectorAll('[data-copy]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const code = btn.closest('.code-wrap')?.querySelector('code')?.textContent || '';
+              navigator.clipboard?.writeText(code).then(() => {
+                btn.textContent = 'Copied';
+                setTimeout(() => { btn.textContent = 'Copy'; }, 1400);
+              }).catch(() => {});
+            });
+          });
+
+          renderPager(idx);
+          window.scrollTo({ top: preserveScroll ? prevScrollY : 0, behavior: 'instant' });
+        } catch (err) {
+          elContent.innerHTML = `<p>Unable to load <code>${esc(doc.file)}</code> (${esc(err.message)}).</p>`;
+        }
+      }
+
+      async function handleManifestRefresh(nextManifest, reasonFile) {
+        if (!nextManifest || !Array.isArray(nextManifest.docs)) return;
+        const prevMap = new Map(state.docs.map((d) => [d.file, d.sha256]));
+        const changedFiles = [];
+        for (const d of nextManifest.docs) {
+          if (prevMap.get(d.file) !== d.sha256) {
+            changedFiles.push(d.file);
+            state.contentCache.delete(d.file);
+          }
+        }
+        const docsChanged = changedFiles.length > 0 || nextManifest.docs.length !== state.docs.length;
+        state.manifest = nextManifest;
+        state.docs = nextManifest.docs;
+        state.markdownDocs = state.docs.filter((d) => d.kind === 'markdown' || d.kind === 'text');
+        applyPdfLinks();
+
+        if (docsChanged) {
+          const activeDoc = state.markdownDocs.find((d) => d.id === state.currentId);
+          const mustReload = !activeDoc || changedFiles.includes(activeDoc.file) || (activeDoc.group === 'audit' && changedFiles.some((f) => f.startsWith('audit/')));
+          if (mustReload) {
+            await loadDoc(activeDoc ? activeDoc.id : (state.markdownDocs[0]?.id || 'overview'), { preserveScroll: true, force: true });
+          } else {
+            renderNav();
+          }
+          const label = reasonFile || changedFiles[0] || 'manifest';
+          showUpdateBanner(`Live update applied · ${label} (${shortTime(Date.now())})`);
+        }
+      }
+
+      function startLiveSync() {
+        // Primary: SSE real-time watcher (when served via Express)
+        if (typeof EventSource !== 'undefined') {
+          try {
+            const es = new EventSource('./events');
+            es.addEventListener('connected', () => {
+              state.sseActive = true;
+              elSyncMode.textContent = 'Auto-Sync · Real-Time SSE';
+            });
+            es.addEventListener('docs-updated', (ev) => {
+              try {
+                const payload = JSON.parse(ev.data || '{}');
+                if (payload.manifest) {
+                  handleManifestRefresh(payload.manifest, payload.file);
+                } else {
+                  fetchManifest().then((m) => handleManifestRefresh(m, payload.file));
+                }
+              } catch {
+                fetchManifest().then((m) => handleManifestRefresh(m));
+              }
+            });
+            es.onerror = () => {
+              es.close();
+              state.sseActive = false;
+              startPolling();
+            };
+            return;
+          } catch {
+            // fall through to polling
+          }
+        }
+        startPolling();
+      }
+
+      function startPolling() {
+        if (state.pollTimer) return;
+        elSyncMode.textContent = 'Auto-Sync · Live Polling (5s)';
+        state.pollTimer = setInterval(async () => {
+          if (document.hidden) return;
+          const next = await fetchManifest();
+          if (next && next !== FALLBACK_MANIFEST) {
+            await handleManifestRefresh(next);
+          } else {
+            // Even without manifest endpoint, check active markdown directly for edits
+            const active = state.markdownDocs.find((d) => d.id === state.currentId);
+            if (!active) return;
+            try {
+              const latest = await fetchFile(active.file, true);
+              const prev = state.hashCache.get(active.file);
+              if (prev && prev !== latest) {
+                state.hashCache.set(active.file, latest);
+                await loadDoc(active.id, { preserveScroll: true, force: false });
+                showUpdateBanner(`Live update applied · ${active.file} (${shortTime(Date.now())})`);
+              } else {
+                state.hashCache.set(active.file, latest);
+              }
+            } catch {
+              // ignore transient network glitches
+            }
+          }
+        }, 5000);
+      }
+
+      function closeDrawer() {
+        elSidebar.classList.remove('open');
+        elBackdrop.classList.remove('open');
+      }
+
+      document.getElementById('menuBtn').onclick = () => {
+        elSidebar.classList.toggle('open');
+        elBackdrop.classList.toggle('open');
+      };
+      elBackdrop.onclick = closeDrawer;
+      document.getElementById('dismissBannerBtn').onclick = () => elBanner.classList.remove('show');
+      elModePreview.onclick = () => { state.viewMode = 'preview'; syncModeButtons(); };
+      elModeSource.onclick = () => { state.viewMode = 'source'; syncModeButtons(); };
+
+      async function openSearch() {
+        elSearchModal.classList.add('open');
+        elSearchInput.value = '';
+        elSearchInput.focus();
+        await Promise.allSettled(state.markdownDocs.map((d) => fetchFile(d.file, false)));
+        renderSearch('');
+      }
+
+      function renderSearch(q) {
+        const query = q.trim().toLowerCase();
+        const matches = state.markdownDocs
+          .map((doc) => {
+            const raw = (state.contentCache.get(doc.file) || '').replace(/[#*`|>]/g, ' ');
+            const idx = query ? raw.toLowerCase().indexOf(query) : 0;
+            if (query && idx === -1 && !doc.title.toLowerCase().includes(query) && !doc.file.toLowerCase().includes(query)) {
+              return null;
+            }
+            const start = Math.max(0, idx - 40);
+            return { doc, snippet: raw.slice(start, start + 130).trim() };
+          })
+          .filter(Boolean);
+
+        elSearchResults.innerHTML = matches.length
+          ? matches
+              .map(
+                (m) => `
+                <button type="button" class="search-item" data-id="${esc(m.doc.id)}">
+                  <div class="search-item-title">${esc(shortNavLabel(m.doc))}</div>
+                  <div class="search-item-meta">${esc(m.doc.group.toUpperCase())} · ${esc(m.doc.file)}</div>
+                  <div class="search-item-snippet">${esc(m.snippet)}…</div>
+                </button>`
+              )
+              .join('')
+          : '<div style="padding:18px;color:var(--sx-faint);font-family:var(--sx-mono);font-size:12px;">No matching documents found.</div>';
+
+        elSearchResults.querySelectorAll('[data-id]').forEach((btn) => {
+          btn.onclick = () => {
+            elSearchModal.classList.remove('open');
+            loadDoc(btn.getAttribute('data-id'));
+          };
+        });
+      }
+
+      document.getElementById('searchTrigger').onclick = openSearch;
+      elSearchInput.oninput = (e) => renderSearch(e.target.value);
+      elSearchModal.onclick = (e) => { if (e.target === elSearchModal) elSearchModal.classList.remove('open'); };
+      document.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          openSearch();
+        } else if (e.key === 'Escape') {
+          elSearchModal.classList.remove('open');
+          closeDrawer();
+        }
+      });
+
+      window.addEventListener('hashchange', () => {
+        const nextId = location.hash.replace(/^#/, '');
+        if (nextId && state.markdownDocs.some((d) => d.id === nextId)) {
+          loadDoc(nextId);
+        }
+      });
+
+      (async function init() {
+        const manifest = await fetchManifest();
+        state.manifest = manifest;
+        state.docs = manifest.docs || FALLBACK_MANIFEST.docs;
+        state.markdownDocs = state.docs.filter((d) => d.kind === 'markdown' || d.kind === 'text');
+        applyPdfLinks();
+        const initialHash = location.hash.replace(/^#/, '');
+        const initialId = state.markdownDocs.some((d) => d.id === initialHash)
+          ? initialHash
+          : (state.markdownDocs.find((d) => d.id === 'overview')?.id || state.markdownDocs[0]?.id);
+        await loadDoc(initialId);
+        startLiveSync();
+      })();
+    })();
+  </script>
+</body>
+</html>

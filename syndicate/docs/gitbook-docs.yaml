@@ -1,0 +1,42 @@
+$schema: https://api.gitbook.com/gitbook-docs.yaml
+version: 1
+site:
+  title: SYNDICATE Documentation
+  structure:
+    - type: space
+      key: space-docs
+      title: Documentation
+      path: docs
+      default: true
+      content:
+        directory: .
+        language: en
+        pages:
+          - title: Features Specification
+            path: FEATURES.md
+          - title: Tips & Tricks — Surgical Workflows
+            path: TIPS_AND_TRICKS.md
+          - title: Operator Guides
+            path: GUIDES.md
+          - title: System Architecture & 96D Vector Engine
+            path: ARCHITECTURE.md
+          - title: Whitepaper I — Individual Tokens ($SNDC8, ISO12, ISO14, $RAD, SYNBADGE)
+            path: whitepapers/01-individual-token-whitepapers.md
+          - title: Whitepaper II — Protocol Flywheel & Liquidity
+            path: whitepapers/02-protocol-flywheel-whitepaper.md
+          - title: Whitepaper III — Multi-Chain Treasury System
+            path: whitepapers/03-treasury-system-whitepaper.md
+          - title: Base Mainnet Radicals Suite & SYNDROME Ecosystem
+            path: radicals/README.md
+          - title: REST, Streaming & MCP API Reference
+            path: API.md
+          - title: Release Notes (v3.0.0)
+            path: RELEASE_NOTES_v3.0.0.md
+          - title: Release Notes (v2.8.0)
+            path: RELEASE_NOTES_v2.8.0.md
+          - title: Changelog
+            path: CHANGELOG.md
+          - title: Privacy Policy
+            path: PRIVACY.md
+          - title: Terms of Service
+            path: TERMS.md

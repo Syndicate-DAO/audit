@@ -1,0 +1,93 @@
+SYNDICATE PROPRIETARY SOURCE-AVAILABLE LICENSE AGREEMENT
+ALL RIGHTS RESERVED — VERSION 2026.12 (EFFECTIVE: DECEMBER 24, 2026)
+
+Copyright (c) 2026 Artifact Virtual ("AV") · Syndicate Systems.
+All Rights Reserved.
+
+SCOPE & SEPARATION NOTICE
+This License governs the SYNDICATE platform, including without limitation its
+source code, backend services, Autonomy Cockpit, Handheld HUD, quantitative and
+execution engines, MCP servers, documentation, visual assets, design systems,
+trademarks, and trade secrets (collectively, the "Software").
+The standalone SYNDROME DeFi OS directory (/syndrome) is governed separately by
+its own proprietary license located at /syndrome/LICENSE. Third-party open-source
+components remain subject to their respective upstream licenses and are excluded
+from ownership claims herein.
+
+1. PROPRIETARY OWNERSHIP & NO IMPLIED OPEN-SOURCE GRANT
+The Software is proprietary, confidential, and commercially protected intellectual
+property of Licensor. Access to, display of, or possession of source code or
+documentation does NOT grant an open-source license, waiver, estoppel, or
+transfer of any copyright, patent, trademark, database right, or trade secret.
+
+2. LIMITED, REVOCABLE GRANT (VIEW / INTERNAL EVALUATION ONLY)
+Subject to strict compliance with this Agreement, Licensor grants Authorized
+Recipients a limited, revocable, non-exclusive, non-transferable, non-sublicensable
+license solely to view and evaluate the Software for authorized internal review
+or authorized security auditing. All other rights are expressly reserved.
+
+3. PROHIBITED USES
+Without prior express written agreement executed by Licensor, you shall NOT:
+  (a) copy, reproduce, mirror, fork, redistribute, publish, sell, rent, lease,
+      lend, or sublicense any portion of the Software;
+  (b) modify, adapt, translate, reverse engineer, decompile, disassemble, or
+      create derivative works from the Software (except as non-waivable law permits);
+  (c) operate, deploy, wrap, white-label, or offer the Software (or any material
+      portion thereof) as a hosted service, SaaS, API, proxy, bot, or competing
+      commercial product;
+  (d) remove, obscure, or alter any copyright, trademark, license, canary, or
+      attribution notice; or
+  (e) access, clone, or expose any credentials, private endpoints, or internal
+      deployment/maintainer materials.
+
+4. ANTI-SCRAPING & TECHNICAL PROTECTION MEASURES
+You shall NOT—and shall not permit any third party to—use any scraper, crawler,
+spider, bot, headless browser, automated extractor, or script to access, harvest,
+index, monitor, or copy any portion of the Software, its APIs, interfaces, data
+feeds, or documentation. Circumventing rate limits, authentication gates,
+Proof-of-Work challenges, robots.txt directives, or access controls constitutes
+both a material breach of this Agreement and unauthorized access.
+
+5. ANTI-AI-TRAINING & STATUTORY TDM OPT-OUT
+Without limiting Section 3 or Section 4, you expressly agree NOT to use, submit,
+or permit any portion of the Software, source code, documentation, UI, outputs,
+or trade data to:
+  (a) train, pre-train, fine-tune, distill, evaluate, benchmark, validate, or
+      perform RLHF on any artificial intelligence, machine learning model, large
+      language model (LLM), code generator, or neural network; or
+  (b) include any portion in any training corpus, embedding index, vector store,
+      or Retrieval-Augmented Generation (RAG) dataset outside authorized runtime
+      operation of the Software itself.
+This notice constitutes an express, machine- and human-readable reservation of
+rights and opt-out from text-and-data mining (TDM) exceptions, including EU DSM
+Directive (2019/790) Article 4 and equivalent statutory exceptions worldwide.
+
+6. CONFIDENTIALITY & SECURITY
+Non-public source code, operational runbooks, infrastructure topology, and
+proprietary quantitative models constitute Confidential Information. Recipients
+must exercise at least reasonable care to prevent unauthorized disclosure.
+
+7. DISCLAIMER OF WARRANTIES & LIMITATION OF LIABILITY
+THE SOFTWARE IS PROVIDED "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTY OF ANY
+KIND, EXPRESS, IMPLIED, OR STATUTORY, INCLUDING MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE, TITLE, NON-INFRINGEMENT, OR ACCURACY. TO THE MAXIMUM EXTENT
+PERMITTED BY LAW, LICENSOR SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL,
+SPECIAL, CONSEQUENTIAL, PUNITIVE, OR TRADING/FINANCIAL LOSSES, OR LOSS OF DATA,
+PROFITS, OR GOODWILL, ARISING OUT OF OR RELATING TO THE SOFTWARE.
+
+8. INDEMNIFICATION
+You agree to indemnify, defend, and hold harmless Licensor and its officers,
+stewards, and affiliates from claims, damages, losses, and legal fees arising
+from your breach of this Agreement or unauthorized use of the Software.
+
+9. EQUITABLE RELIEF, TERMINATION & SURVIVAL
+You acknowledge that any unauthorized copying, scraping, hosting, or AI/ML
+ingestion causes irreparable harm for which monetary damages are inadequate;
+Licensor is entitled to seek immediate injunctive and equitable relief without
+posting a bond, in addition to all legal remedies. Any breach automatically and
+immediately terminates your license. Sections 1 and 3–10 survive termination.
+
+10. GENERAL PROVISIONS & LICENSING CONTACT
+If any provision is held unenforceable, the remaining provisions remain in full
+force and effect. Failure to enforce a right does not constitute a waiver.
+Commercial licensing & inquiries: https://www.artifactvirtual.com
